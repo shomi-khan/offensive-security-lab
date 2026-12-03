@@ -184,28 +184,35 @@ flowchart TD
     E -->|"Yes"| H["Escalate & Contain"]
 ```
 
-## ৮. Incident Response-এর ধাপ
+## ৮. Incident Response: প্রস্তুতি থেকে Recovery
 
-Incident Response একটি সংগঠিত প্রক্রিয়া। বহুল ব্যবহৃত Model-এ কয়েকটি প্রধান পর্যায় থাকে:
+Incident Response শুধু Attack হওয়ার পর শুরু হয় না। একটি Organization আগে থেকেই দায়িত্ব, যোগাযোগ, Backup, Logging, Access Control এবং Response Procedure প্রস্তুত রাখে। ঘটনা ঘটলে সেই প্রস্তুতির ভিত্তিতে Detection, Response ও Recovery পরিচালিত হয়।
 
-1. **Preparation:** আগে থেকেই Tool, Policy, Backup, Contact ও Runbook প্রস্তুত।
-2. **Detection & Analysis:** Alert যাচাই, Scope ও Impact বোঝা।
-3. **Containment:** ক্ষতি ছড়ানো সীমিত করা।
-4. **Eradication:** মূল কারণ ও Malicious Component সরানো।
-5. **Recovery:** System নিরাপদ অবস্থায় ফিরিয়ে আনা এবং পর্যবেক্ষণ।
-6. **Lessons Learned:** কী ঘটেছে, কী কাজ করেছে, কী উন্নত করতে হবে নথিবদ্ধ করা।
+NIST-এর বর্তমান SP 800-61 Revision 3, Cybersecurity Framework 2.0-এর ছয়টি Function-এর সঙ্গে Incident Response-কে যুক্ত করে। এখানে তিনটি Function প্রস্তুতি ও ঝুঁকি ব্যবস্থাপনায় সহায়তা করে, আর তিনটি Function Incident সামলানোর কাজকে কেন্দ্র করে।
+
+| Function | সহজ অর্থ |
+|---|---|
+| Govern | নীতি, দায়িত্ব ও Risk Management-এর দিকনির্দেশনা |
+| Identify | Asset ও Cybersecurity Risk বোঝা |
+| Protect | ঝুঁকি কমানোর Safeguard প্রয়োগ |
+| Detect | সম্ভাব্য Attack বা Compromise খুঁজে বের করা |
+| Respond | শনাক্ত ঘটনার বিষয়ে পদক্ষেপ নেওয়া |
+| Recover | ক্ষতিগ্রস্ত Asset ও Operation পুনরুদ্ধার |
 
 ```mermaid
-flowchart TD
-    A["Preparation"] --> B["Detection & Analysis"]
-    B --> C["Containment"]
-    C --> D["Eradication"]
-    D --> E["Recovery"]
-    E --> F["Lessons Learned"]
-    F --> A
+flowchart TB
+    subgraph PREP["প্রস্তুতি ও Risk Management"]
+      G["Govern"] --- I["Identify"] --- P["Protect"]
+    end
+    subgraph IR["Incident Response"]
+      D["Detect"] --> R["Respond"] --> RC["Recover"]
+    end
+    L["Continuous Improvement"] -. "Lessons learned" .-> PREP
+    L -. "Lessons learned" .-> IR
+    PREP --> IR
 ```
 
-বাস্তব Incident-এ ধাপগুলো কখনো Overlap করতে পারে। যেমন Containment চলার সময়ও Evidence সংগ্রহ ও Analysis চলতে থাকে।
+Incident-এর সময় **Containment**, **Eradication** এবং **Recovery**-এর মতো Operational Action প্রয়োজন হতে পারে। এগুলোকে সবসময় একটির পর একটি আলাদা, কঠোর Phase হিসেবে ভাববে না। বাস্তব পরিস্থিতিতে Investigation, Evidence Preservation এবং Containment পাশাপাশি চলতে পারে। Organization-এর Playbook ও অনুমোদিত দায়িত্ব অনুযায়ী কাজ করতে হবে।
 
 ### Evidence Preservation
 
