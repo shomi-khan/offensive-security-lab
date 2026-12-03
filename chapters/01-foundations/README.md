@@ -116,7 +116,88 @@ printf("%zu\\n", sizeof(p));
 
 Pointer Arithmetic Type-এর Size অনুযায়ী এগোয়। `p + 1` মানে এক Byte সামনে যাওয়া নয়; পরবর্তী `int` Element-এর অবস্থানে যাওয়া।
 
-## ৩. Process-এর Memory Layout
+## ৩. C-এর কয়েকটি অপরিহার্য ধারণা
+
+Pointer শেখার আগে C-এর Data Type ও Data Representation পরিষ্কার থাকা দরকার। Type শুধু কোন ধরনের Value রাখা হবে তা বলে না; কত Byte Memory লাগবে এবং কোন Operation বৈধ, সেটিও প্রভাবিত করে।
+
+### Integer Type ও Signed/Unsigned
+
+C-তে `char`, `short`, `int`, `long` এবং `long long`-এর মতো Integer Type আছে। প্রতিটি Type-এর Size Platform ও Implementation অনুযায়ী বদলাতে পারে। নির্দিষ্ট Width দরকার হলে `stdint.h`-এর `int32_t`, `uint64_t`-এর মতো Type ব্যবহার করা যায়, যদি Implementation সেটি সমর্থন করে।
+
+- **Signed Integer:** ধনাত্মক ও ঋণাত্মক মান প্রকাশ করতে পারে।
+- **Unsigned Integer:** শূন্য ও ধনাত্মক মান প্রকাশ করে।
+- **Overflow:** কোনো Type-এর প্রকাশযোগ্য সীমা ছাড়িয়ে গেলে আচরণ Type অনুযায়ী আলাদা হয়। Unsigned Arithmetic modulo নিয়মে Wrap করে; Signed Overflow C-তে Undefined Behavior।
+
+```c
+#include <stdint.h>
+#include <stdio.h>
+#include <limits.h>
+
+int main(void) {
+    int score = 90;
+    unsigned int count = 3;
+    uint32_t identifier = 1000;
+
+    printf("score = %d\\n", score);
+    printf("count = %u\\n", count);
+    printf("identifier = %u\\n", identifier);
+    printf("INT_MAX = %d\\n", INT_MAX);
+    return 0;
+}
+```
+
+Format Specifier-ও Type-এর সঙ্গে মিলতে হবে। ভুল Format Specifier দিলে Undefined Behavior হতে পারে। `printf`-এ `%d` সাধারণত `int`, `%u` `unsigned int`, `%zu` `size_t` এবং `%p` Pointer-এর জন্য ব্যবহৃত হয়।
+
+### C String আসলে কী?
+
+C-তে আলাদা Built-in String Type নেই। সাধারণ String হলো `char` Array, যার শেষে Null Terminator (`'\\0'`) থাকে।
+
+```c
+char name[] = "Rafi";
+```
+
+Memory-তে এটি পাঁচটি Byte-এর Character Sequence হতে পারে: `R`, `a`, `f`, `i`, `\\0`। তাই চারটি Letter-এর জন্যও পাঁচ Byte দরকার।
+
+String নিয়ে কাজ করার সময় Buffer Capacity এবং Terminator-এর জায়গা হিসাব করতে হয়। `strlen(name)` Terminator বাদ দিয়ে Character Count দেয়; `sizeof(name)` Array-এর মোট Byte Size দেয়, যদি এটি ঐ Scope-এ প্রকৃত Array হয়।
+
+### Struct
+
+`struct` দিয়ে সম্পর্কিত একাধিক Field-কে একটি Object-এর মধ্যে রাখা যায়।
+
+```c
+struct User {
+    int id;
+    char name[32];
+};
+
+struct User user = {
+    .id = 7,
+    .name = "Rafi"
+};
+```
+
+Compiler Struct-এর Field-এর মাঝে Alignment-এর জন্য Padding Byte যোগ করতে পারে। তাই `sizeof(struct User)` সবসময় Field-গুলোর Size-এর সরল যোগফল নাও হতে পারে।
+
+### Function ও Error Handling
+
+Function Program-কে ছোট, পুনর্ব্যবহারযোগ্য অংশে ভাগ করে। C-তে Function-এর Parameter ও Return Type স্পষ্টভাবে Declare করা হয়।
+
+```c
+#include <stdio.h>
+
+int divide(int numerator, int denominator, int *result) {
+    if (denominator == 0 || result == NULL) {
+        return -1;
+    }
+
+    *result = numerator / denominator;
+    return 0;
+}
+```
+
+এখানে Function Return Code দিয়ে Success বা Failure জানায় এবং Pointer Parameter দিয়ে Result লিখে দেয়। C-তে Error Handling-এর একটি প্রচলিত পদ্ধতি হলো Return Value যাচাই করা। Library Function-এর Documentation পড়ে জানতে হবে কোন Error কীভাবে জানানো হয়।
+
+## ৪. Process-এর Memory Layout
 
 Operating System যখন একটি Program চালায়, তখন সেটিকে একটি Process হিসেবে পরিচালনা করে। Process-এর নিজস্ব Virtual Address Space থাকে। এটি Physical RAM-এর সরাসরি মানচিত্র নয়; CPU-র Memory Management Unit (MMU) এবং Operating System-এর Page Table Virtual Address-কে Physical Memory-র সঙ্গে Map করতে সাহায্য করে।
 
@@ -155,7 +236,7 @@ flowchart TB
 
 Stack-কে “দ্রুত” আর Heap-কে “ধীর” বলে মুখস্থ করার বদলে তাদের Allocation ও Lifetime-এর পার্থক্য বোঝো। বাস্তব Performance Allocator, Access Pattern এবং Compiler-এর ওপর নির্ভর করে।
 
-## ৪. Function Call-এর সময় কী ঘটে?
+## ৫. Function Call-এর সময় কী ঘটে?
 
 একটি Function Call মানে শুধু অন্য লাইনে চলে যাওয়া নয়। CPU-কে আগের কাজের অবস্থা মনে রাখতে হয়, নতুন Function-এর কাজ শুরু করতে হয় এবং শেষে আগের জায়গায় ফিরতে হয়।
 
@@ -175,7 +256,7 @@ sequenceDiagram
 
 **Register** হলো CPU-র ভেতরের অতি দ্রুত ছোট Storage। উদাহরণ হিসেবে Instruction Pointer (IP/RIP) পরবর্তী Instruction-এর অবস্থান নির্দেশ করে; Stack Pointer (SP/RSP) Stack-এর বর্তমান অবস্থান ধরে রাখতে ব্যবহৃত হয়। নির্দিষ্ট Register-এর নাম Architecture অনুযায়ী বদলায়।
 
-## ৫. Operating System ও Kernel
+## ৬. Operating System ও Kernel
 
 Operating System হলো Program ও Hardware-এর মাঝখানের ব্যবস্থাপনা স্তর। এটি Process Scheduling, Memory Management, File System, Device এবং Permission নিয়ন্ত্রণ করে।
 
@@ -199,7 +280,7 @@ flowchart TD
 
 **System Call** হলো Kernel-এর সেবা চাওয়ার নিয়ন্ত্রিত উপায়। File Open, Process Create, Network Socket এবং Memory Mapping-এর মতো কাজের জন্য Program System Call ব্যবহার করতে পারে। C Library-র কোনো Function সবসময় সরাসরি একটি System Call নয়; অনেক সময় সেটি System Call-এর Wrapper বা আরও উচ্চস্তরের সুবিধা।
 
-## ৬. Process, Thread ও File Descriptor
+## ৭. Process, Thread ও File Descriptor
 
 **Process** হলো চলমান Program-এর Execution Context এবং তার Resource-এর সমষ্টি। প্রতিটি Process-এর আলাদা Virtual Address Space থাকে।
 
@@ -221,7 +302,7 @@ flowchart TB
 
 **File Descriptor (FD)** হলো Process-এর কাছে Open Resource চেনার একটি ছোট Integer Handle। Linux-এ সাধারণত `0` হলো Standard Input, `1` Standard Output এবং `2` Standard Error। File ছাড়াও Socket ও Pipe-এর মতো Resource File Descriptor দিয়ে ব্যবহার করা যায়।
 
-## ৭. Linux Terminal দিয়ে System পর্যবেক্ষণ
+## ৮. Linux Terminal দিয়ে System পর্যবেক্ষণ
 
 প্রথমে এই Command-গুলো নিজে চালাও:
 
