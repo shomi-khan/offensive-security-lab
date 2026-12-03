@@ -140,7 +140,7 @@ int main(void) {
 
     printf("score = %d\\n", score);
     printf("count = %u\\n", count);
-    printf("identifier = %u\\n", identifier);
+    printf("identifier = %" PRIu32 "\\n", identifier);
     printf("INT_MAX = %d\\n", INT_MAX);
     return 0;
 }
