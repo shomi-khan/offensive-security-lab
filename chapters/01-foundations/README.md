@@ -25,7 +25,7 @@
 
 int main(void) {
     int answer = 42;
-    printf("%d\\n", answer);
+    printf("%d\n", answer);
     return 0;
 }
 ```
@@ -78,9 +78,9 @@ file demo
 int age = 32;
 int *age_ptr = &age;
 
-printf("value = %d\\n", age);
-printf("address = %p\\n", (void *)&age);
-printf("through pointer = %d\\n", *age_ptr);
+printf("value = %d\n", age);
+printf("address = %p\n", (void *)&age);
+printf("through pointer = %d\n", *age_ptr);
 ```
 
 এখানে তিনটি বিষয় আলাদা:
@@ -108,10 +108,10 @@ Array-তে একই Type-এর একাধিক Element ধারাবা
 int scores[] = {70, 80, 90};
 int *p = scores;
 
-printf("%d\\n", scores[1]); // 80
-printf("%d\\n", *(p + 1)); // 80
-printf("%zu\\n", sizeof(scores));
-printf("%zu\\n", sizeof(p));
+printf("%d\n", scores[1]); // 80
+printf("%d\n", *(p + 1)); // 80
+printf("%zu\n", sizeof(scores));
+printf("%zu\n", sizeof(p));
 ```
 
 Pointer Arithmetic Type-এর Size অনুযায়ী এগোয়। `p + 1` মানে এক Byte সামনে যাওয়া নয়; পরবর্তী `int` Element-এর অবস্থানে যাওয়া।
@@ -138,10 +138,10 @@ int main(void) {
     unsigned int count = 3;
     uint32_t identifier = 1000;
 
-    printf("score = %d\\n", score);
-    printf("count = %u\\n", count);
-    printf("identifier = %" PRIu32 "\\n", identifier);
-    printf("INT_MAX = %d\\n", INT_MAX);
+    printf("score = %d\n", score);
+    printf("count = %u\n", count);
+    printf("identifier = %" PRIu32 "\n", identifier);
+    printf("INT_MAX = %d\n", INT_MAX);
     return 0;
 }
 ```
