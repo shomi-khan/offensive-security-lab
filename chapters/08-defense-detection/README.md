@@ -338,7 +338,7 @@ Detector যেন নিজে কোনো File Delete, Process Kill বা Sy
 
 ## References
 
-- [NIST Computer Security Incident Handling Guide (SP 800-61)](https://csrc.nist.gov/pubs/sp/800/61/r2/final)
+- [NIST SP 800-61 Rev. 3: Incident Response Recommendations](https://csrc.nist.gov/pubs/sp/800/61/r3/final)
 - [MITRE ATT&CK](https://attack.mitre.org/)
 - [OWASP Logging Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)
 - [CISA](https://www.cisa.gov/)
