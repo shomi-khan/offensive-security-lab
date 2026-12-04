@@ -35,6 +35,10 @@ Identity, credentials, authentication, authorization, sessions, federation, appl
 
 1. [Phishing-Resistant Authentication](./defense/phishing-resistant-authentication/README.md) - Passkeys, FIDO2/WebAuthn concepts, and deployment considerations.
 
+## Topic boundaries
+
+এই category-র [Password Security](./foundations/password-security/README.md) chapter-এর scope হলো authentication credential lifecycle: password selection ও handling, secure password storage-এর requirements, salts-এর ভূমিকা, reset/recovery flow, credential stuffing resistance এবং operational credential hygiene। Password storage-এ ব্যবহৃত hash/KDF primitive কীভাবে কাজ করে, cryptographic properties, algorithm selection ও implementation pitfalls-এর canonical technical explanation থাকবে [Cryptography & Applied Cryptography](../07-cryptography-and-applied-cryptography/README.md) category-তে। Password Security chapter প্রয়োজনীয় primitive-এর contextual overview দেবে এবং বিস্তারিত ব্যাখ্যার জন্য canonical chapter-এ link করবে। Authentication-এর বাইরে general-purpose hashing এই category-র scope নয়।
+
 ## Learning dependencies
 
 The order is guidance, not a strict prerequisite chain. Each chapter will state must-know prerequisites, concepts taught there, related foundations, and useful next steps.

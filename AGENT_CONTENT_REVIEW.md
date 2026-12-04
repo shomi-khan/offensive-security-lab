@@ -6,7 +6,9 @@
 
 ## 1. Repository Context
 
-এই repository একটি বাংলা Security Knowledge ও Hands-on Lab Hub। এখানে একাধিক security category থাকবে। প্রতিটি category-এর ভেতরে prerequisite, foundational knowledge, internals, techniques, detailed explanations, visualization, code, hands-on labs, debugging, detection এবং defense-সংক্রান্ত content রাখা হবে। Repository-র default learning philosophy হলো **Attack First, Understand Deeply, Defend Effectively**: প্রথমে নিরাপদ lab-এ attack scenario execute ও observe করা, তারপর তার পেছনের technical background/internals শেখা, সবশেষে detection ও defense অনুশীলন করা।
+এই repository একটি বাংলা **Offensive Security Knowledge Hub**। এখানে একাধিক security category থাকবে, এবং প্রতিটি category তার subject ও learning goal অনুযায়ী নিজস্ব taxonomy ও learning sequence ব্যবহার করবে। Prerequisite, foundation, internals, technique, visualization, code, hands-on lab, debugging, detection এবং defense-এর মধ্যে যে বিষয়গুলো কোনো chapter-এর জন্য প্রাসঙ্গিক ও প্রয়োজনীয়, সেগুলোই অন্তর্ভুক্ত করতে হবে। কোনো category বা chapter-এ অপ্রাসঙ্গিক section জোর করে যোগ করা যাবে না।
+
+Attack-based topic-এর learning philosophy হলো **Attack First, Understand Deeply, Defend Effectively**: নিরাপদ ও অনুমোদিত lab-এ attack scenario execute ও observe করা, তারপর তার পেছনের technical background/internals বোঝা, সবশেষে detection ও defense অনুশীলন করা। তবে meaningful ও safe execution-এর জন্য প্রয়োজনীয় prerequisite আগে শেখাতে হবে। Non-attack topic-এ সেই topic-এর জন্য স্বাভাবিক ও কার্যকর learning sequence অনুসরণ করতে হবে।
 
 এটি ছোট ছোট disconnected README-এর সংগ্রহ নয়। প্রতিটি category হবে একটি coherent learning space, যেখানে প্রয়োজনীয় prerequisite ও lab সংশ্লিষ্ট category-এর মধ্যেই পাওয়া যাবে।
 
@@ -17,19 +19,19 @@ Repository-র পূর্ণ উদ্দেশ্য, category list এবং
 Review করার সময় নিচের বিষয়গুলোকে repository owner's confirmed baseline হিসেবে ধরতে হবে:
 
 - Content বাংলায় হবে; প্রয়োজনীয় technical terms English-এ রাখা যাবে।
-- Repository-টি একটি **Offensive Security Knowledge Hub**। সব category, chapter ও learning unit-এর content organization-এর জন্য [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md) authoritative standard। Guide-এ থাকা global expectations অনুসরণ করতে হবে; তবে category-এর নিজস্ব taxonomy ও topic অনুযায়ী chapter structure এবং learning sequence বদলাতে পারবে।
+- Repository-টি একটি **Offensive Security Knowledge Hub**। সব category, chapter ও learning unit-এর content organization-এর জন্য [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md) authoritative standard। Guide-এর global rules অনুসরণ করতে হবে, কিন্তু content coverage, chapter structure এবং learning sequence topic ও category অনুযায়ী নির্ধারণ করতে হবে। কোনো checklist-কে সব category-র জন্য বাধ্যতামূলক section list হিসেবে ব্যবহার করা যাবে না।
 - লেখা হবে সহজ, সাবলীল ও beginner-friendly।
 - Sentence structure ও word choice যত্নসহকারে তৈরি করতে হবে। অস্পষ্ট, অস্বাভাবিক, দ্ব্যর্থক, অপ্রয়োজনীয় জটিল বা context ছাড়া technical শব্দ ব্যবহার করা যাবে না।
 - কোনো topic superficial বা শুধু নামমাত্র ব্যাখ্যা করে শেষ করা যাবে না।
-- প্রয়োজনীয় prerequisite এবং supporting knowledge content-এর মধ্যে থাকতে হবে।
+- Chapter-এর learning goal, safe practice এবং explanation বোঝার জন্য প্রয়োজনীয় prerequisite ও supporting knowledge content-এর মধ্যে থাকতে হবে। কোন prerequisite কখন প্রয়োজন তা chapter-এ স্পষ্ট করতে হবে।
 - পাঠক যেন ব্যাখ্যা বুঝতে প্রয়োজনীয় গুরুত্বপূর্ণ তথ্যের জন্য আলাদা করে Google করতে বাধ্য না হন।
 - যেখানে visualization বোঝাপড়া বাড়ায়, সেখানে সঠিক ও প্রাসঙ্গিক Mermaid diagram ব্যবহার করতে হবে। Diagram শুধু সংখ্যা বাড়ানোর জন্য যোগ করা যাবে না।
 - Hands-on lab সংশ্লিষ্ট concept বোঝাতে বাস্তব practice-এর সুযোগ দেবে।
-- Learning flow হবে Attack → Observation → Understanding → Defense। Attack করার জন্য একান্ত প্রয়োজনীয় minimum prerequisite আগে দেওয়া যাবে; কিন্তু অপ্রয়োজনীয় দীর্ঘ theory দিয়ে hands-on অংশ পিছিয়ে দেওয়া যাবে না।
+- **Attack-based topic-এর** learning flow হবে Attack Demonstration → Observation → Technical Understanding → Protection/Detection → Practice। Safe ও meaningful execution-এর জন্য প্রয়োজনীয় minimum prerequisite আগে শেখাতে হবে; তবে অপ্রয়োজনীয় দীর্ঘ theory দিয়ে demonstration পিছিয়ে দেওয়া যাবে না। **Non-attack topic-এ এই sequence চাপিয়ে দেওয়া যাবে না**; সেখানে topic-এর প্রকৃতি অনুযায়ী স্বাভাবিক learning flow অনুসরণ করতে হবে।
 - যে কোনো attack-based category-এ প্রতিটি attack-এর জন্য attack-এর নাম অনুযায়ী আলাদা folder রাখতে হবে। প্রতিটি attack folder-এ Chapter Organization Guide-এ নির্ধারিত Attack Demonstration → Use Cases & Real-World Context → Impact → Technical Explanation & Internals → Protection/Detection/Fix Verification → Labs & Challenges sequence অনুসরণ করতে হবে। Attack roadmap সহজ থেকে কঠিন learning progression হবে, তবে rigid prerequisite chain নয়।
 - Low-Level Security-এর attack roadmap সহজ থেকে কঠিন learning progression অনুযায়ী সাজাতে হবে (Beginner → Intermediate → Advanced)। এটিকে absolute difficulty ranking বা কঠোর prerequisite chain হিসেবে ধরা যাবে না; প্রতিটি attack-এর `Must know before the lab`, `Learn in this chapter`, shared foundation links এবং পরবর্তী attack-এর সঙ্গে dependency স্পষ্ট করতে হবে।
 - একই technical foundation একাধিক attack-এ প্রয়োজন হলে shared `foundations/` content হিসেবে রাখা যাবে এবং attack folder থেকে cross-link করতে হবে; তবে attack বোঝার জন্য প্রয়োজনীয় ব্যাখ্যা খুঁজতে learner-কে category-এর বাইরে পাঠানো যাবে না।
-- Attack-এর ফলাফল observe করার পর কেন/কীভাবে কাজ করেছে তা বোঝাতে প্রয়োজনীয় programming, OS, memory, CPU, network, protocol বা application background গভীরভাবে ব্যাখ্যা করতে হবে।
+- Attack-based chapter-এ ফলাফল observe করার পর কেন/কীভাবে কাজ করেছে তা বোঝাতে প্রয়োজনীয় programming, OS, memory, CPU, network, protocol বা application background গভীরভাবে ব্যাখ্যা করতে হবে। অন্য chapter-এ কেবল সংশ্লিষ্ট topic বোঝার জন্য প্রয়োজনীয় technical background অন্তর্ভুক্ত করতে হবে।
 - Attack technique কেবল নিজের system, purpose-built vulnerable target, isolated VM/container/network অথবা স্পষ্ট অনুমতিপ্রাপ্ত environment-এ practice করানো যাবে।
 - প্রতিটি lab-এ scope, prerequisites, setup, expected observations, cleanup এবং detection/defense-এর পথ স্পষ্ট থাকতে হবে।
 

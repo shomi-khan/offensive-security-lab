@@ -38,6 +38,10 @@ HTTP, browser security boundaries, web vulnerabilities, API authorization, secur
 1. [API Security Testing](./defense-and-testing/api-security-testing/README.md) - Object/function authorization, input limits, and data exposure.
 2. [Secure Web Implementation](./defense-and-testing/secure-web-implementation/README.md) - Secure defaults, headers, encoding, and defensive design.
 
+## Topic boundaries
+
+এই category-র [API Design & Authentication](./foundations/api-design-and-authentication/README.md) chapter-এ web/API context-এ authentication কীভাবে integrate হয়, HTTP/API request-এ credentials বা tokens কীভাবে বহন করা হয় এবং API trust boundary কীভাবে কাজ করে তা শেখানো হবে। General identity model, authentication factors, authorization models, sessions/token lifecycle এবং OAuth/OIDC federation-এর canonical learning path থাকবে [Identity, Authentication & Application Security](../06-identity-authentication-and-application-security/README.md) category-তে। Web/API chapter প্রয়োজনীয় identity concept সংক্ষেপে পরিচয় করিয়ে canonical chapter-এ link করবে; general identity theory duplicate করবে না। Web/API-specific authorization flaws ও implementation/testing এই category-র scope-এই থাকবে।
+
 ## Learning dependencies
 
 The order is guidance, not a strict prerequisite chain. Each chapter will state must-know prerequisites, concepts taught there, related foundations, and useful next steps.

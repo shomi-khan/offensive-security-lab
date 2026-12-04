@@ -30,6 +30,10 @@ Cryptographic building blocks, protocols, key management, implementation pitfall
 2. [Cryptographic Implementation Failures](./protocols-and-failures/cryptographic-implementation-failures/README.md) - Nonce reuse, weak randomness, padding mistakes, and side-channel concepts.
 3. [Key Management & Rotation](./protocols-and-failures/key-management-and-rotation/README.md) - Generation, storage, access, rotation, backup, and revocation.
 
+## Topic boundaries
+
+এই category-র [Hash Functions & Password Hashing](./foundations/hash-functions-and-password-hashing/README.md) chapter general-purpose cryptographic hash functions, digest properties, collision resistance, message integrity-এর প্রেক্ষাপট এবং password-storage-এর জন্য উপযুক্ত KDF-এর technical behavior ও implementation considerations শেখাবে। [Identity, Authentication & Application Security](../06-identity-authentication-and-application-security/README.md)-এর Password Security chapter password credential lifecycle, reset/recovery, operational controls এবং authentication-specific defenses-এর ওপর focused থাকবে। Identity chapter hash/KDF-এর প্রয়োজনীয় ধারণা সংক্ষেপে ব্যাখ্যা করে এখানে link করবে; cryptographic primitive-এর পূর্ণ আলোচনা এই category-তেই থাকবে।
+
 ## Learning dependencies
 
 The order is guidance, not a strict prerequisite chain. Each chapter will state must-know prerequisites, concepts taught there, related foundations, and useful next steps.

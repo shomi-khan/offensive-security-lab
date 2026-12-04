@@ -26,6 +26,10 @@ Computing, programming, operating-system, networking, and security fundamentals.
 9. [Linux Command Line & Tooling](./foundations/linux-command-line/README.md) - Shell, core utilities, processes, and permissions.
 10. [Virtualization & Lab Safety](./foundations/virtualization-and-lab-safety/README.md) - VMs, containers, snapshots, isolation, and responsible experimentation.
 
+## Topic boundaries
+
+এই category-র [Networking Fundamentals](./foundations/networking-fundamentals/README.md) chapter-টি computer ও security শেখার জন্য প্রয়োজনীয় introductory overview: addressing, routing, ports, sockets এবং core protocol ধারণার প্রাথমিক পরিচয়। এটি পূর্ণাঙ্গ networking course নয়। Protocol mechanics, packet structure, switching, subnetting, routing behavior, traffic analysis, network attacks এবং network defense-এর বিস্তারিত learning path [Networking category](../04-networking/README.md)-তে থাকবে। দুই category-তে একই বিষয় অকারণে পুনরায় শেখানো হবে না; Foundations থেকে Networking-এর relevant chapter-এ cross-link করা হবে।
+
 ## Learning dependencies
 
 The order is guidance, not a strict prerequisite chain. Each chapter will state must-know prerequisites, concepts taught there, related foundations, and useful next steps.

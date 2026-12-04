@@ -37,6 +37,10 @@ Network fundamentals, protocol behavior, packet analysis, network attacks, monit
 2. [Network Traffic Analysis](./analysis-and-defense/network-traffic-analysis/README.md) - Use packet evidence to reconstruct communication and anomalies.
 3. [Network Segmentation & Firewalls](./analysis-and-defense/network-segmentation-and-firewalls/README.md) - Design and validate filtering, segmentation, and least exposure.
 
+## Topic boundaries
+
+[Foundations of Computer & Security](../01-foundations-of-computer-and-security/README.md)-এর Networking Fundamentals chapter-এ কেবল introductory networking overview থাকবে, যাতে learner এই category শুরু করার মতো vocabulary ও basic mental model পায়। এই category সেই ধারণাগুলোকে বিস্তারিতভাবে শেখাবে: network models, Ethernet, IP addressing, routing, transport, DNS/DHCP, TLS, packet capture, traffic analysis, network attacks এবং defense। Introductory ধারণা প্রয়োজনমতো সংক্ষেপে recap করে foundational chapter-এ cross-link করা হবে; একই beginner overview অকারণে duplicate করা হবে না।
+
 ## Learning dependencies
 
 The order is guidance, not a strict prerequisite chain. Each chapter will state must-know prerequisites, concepts taught there, related foundations, and useful next steps.
