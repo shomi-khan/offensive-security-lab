@@ -25,6 +25,8 @@ Repository-র পূর্ণ উদ্দেশ্য, domain list এবং r
 - যেখানে visualization বোঝাপড়া বাড়ায়, সেখানে Mermaid diagram ব্যবহার করতে হবে।
 - Hands-on lab সংশ্লিষ্ট concept বোঝাতে বাস্তব practice-এর সুযোগ দেবে।
 - Learning flow হবে Attack → Observation → Understanding → Defense। Attack করার জন্য একান্ত প্রয়োজনীয় minimum prerequisite আগে দেওয়া যাবে; কিন্তু অপ্রয়োজনীয় দীর্ঘ theory দিয়ে hands-on অংশ পিছিয়ে দেওয়া যাবে না।
+- Low-Level Security & Exploitation domain-এ content মূলত attack-name অনুযায়ী আলাদা folder-এ organize করতে হবে। প্রতিটি attack folder-এ প্রথমে attack execute করার guide, তারপর real-world context/impact, কীভাবে attack কাজ করে তার internals, attack-specific background, detection/defense এবং hands-on labs/challenges থাকবে।
+- একই technical foundation একাধিক attack-এ প্রয়োজন হলে shared `foundations/` content হিসেবে রাখা যাবে এবং attack folder থেকে cross-link করতে হবে; তবে attack বোঝার জন্য প্রয়োজনীয় ব্যাখ্যা খুঁজতে learner-কে domain-এর বাইরে পাঠানো যাবে না।
 - Attack-এর ফলাফল observe করার পর কেন/কীভাবে কাজ করেছে তা বোঝাতে প্রয়োজনীয় programming, OS, memory, CPU, network, protocol বা application background গভীরভাবে ব্যাখ্যা করতে হবে।
 - Attack technique কেবল নিজের system, purpose-built vulnerable target, isolated VM/container/network অথবা স্পষ্ট অনুমতিপ্রাপ্ত environment-এ practice করানো যাবে।
 - প্রতিটি lab-এ scope, prerequisites, setup, expected observations, cleanup এবং detection/defense-এর পথ স্পষ্ট থাকতে হবে।
