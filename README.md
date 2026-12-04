@@ -1,169 +1,74 @@
-# Offensive Security Lab
+# Offensive Security Knowledge Hub
 
-**নিজের হাতে Security Tool তৈরি করে, ভেঙে দেখে এবং প্রতিরোধের কৌশল শিখে Offensive Security বোঝার একটি hands-on learning repository।**
+**বাংলা Offensive Security Knowledge ও Hands-on Learning Repository**
 
-এই Repository-র উদ্দেশ্য শুধু পরিচিত Hacking Tools চালানো শেখা নয়। বরং একটি Tool বা Attack Technique কম্পিউটারের ভেতরে কীভাবে কাজ করে, কোন দুর্বলতার সুযোগ নেয়, কীভাবে সেটি শনাক্ত করা যায় এবং কীভাবে প্রতিরোধ করা যায়, তা ধাপে ধাপে বোঝা।
+এই repository-র লক্ষ্য Offensive Security-কে শুধু attack command বা tool ব্যবহারের মধ্যে সীমাবদ্ধ না রেখে computer systems, software, networks এবং security failure-এর ভেতরের mechanics শেখানো। প্রতিটি category-তে foundation, technical explanation, practical work, investigation, detection এবং defense বিষয় অনুযায়ী সাজানো হবে।
 
-এখানে শেখার মূল পদ্ধতি:
+## Learning Philosophy
 
-> **পড়ো → বোঝো → তৈরি করো → পরীক্ষা করো → বিশ্লেষণ করো → প্রতিরোধ শেখো**
+> **Attack First, Understand Deeply, Defend Effectively.**
 
-সবকিছু সহজ, সাবলীল বাংলায় লেখা হবে। প্রয়োজনীয় Technical Terms, API, command এবং code-এর নাম ইংরেজিতেই থাকবে, যাতে বাস্তব Documentation ও Research Paper পড়তেও সুবিধা হয়।
+Attack-based topic-এর ক্ষেত্রে safe lab-এ demonstration দিয়ে শুরু করে observation, technical understanding, defense এবং practice-এ এগোনো হবে। তবে নিরাপদ ও অর্থপূর্ণভাবে শুরু করতে প্রয়োজনীয় prerequisite আগে শেখাতে হবে। Non-attack topic-এ category-র স্বাভাবিক learning sequence অনুসরণ করা হবে।
 
----
+## Knowledge Hub Structure
 
-## শেখার পথ
+```text
+Knowledge Hub
+└── Category
+    ├── README.md                 # Category scope and roadmap
+    ├── foundations/              # When relevant to the category
+    ├── attacks/                  # One folder per attack, only where relevant
+    ├── analysis-and-defense/     # Category-specific groups when useful
+    └── <chapter>/
+        ├── README.md
+        └── prerequisites/        # One Markdown file per actual prerequisite
+```
 
-শেখার বিষয়গুলো এমনভাবে সাজানো হয়েছে, যাতে এক অধ্যায়ের ধারণা পরের অধ্যায়ের জন্য ভিত্তি তৈরি করে। একেবারে শুরু থেকে পড়তে চাইলে নিচের ক্রম অনুসরণ করো।
+Group folders are illustrative, not mandatory. Each category uses a taxonomy that fits its subject. The hierarchy remains **Knowledge Hub → Category → Chapter → Lab/Challenge**.
 
-| অধ্যায় | বিষয় | কী শিখবে |
-|---|---|---|
-| ১ | [Foundations](chapters/01-foundations/README.md) | C, Memory, Process, Linux ও CPU-এর ভিত্তি |
-| ২ | [Networking Fundamentals](chapters/02-networking/README.md) | TCP/IP, DNS, HTTP, Socket ও Packet |
-| ৩ | [Reconnaissance & Network Discovery](chapters/03-reconnaissance/README.md) | Scope, Host/Port Discovery ও Service Identification |
-| ৪ | [Low-level Security & Exploitation Concepts](chapters/04-low-level-exploitation/README.md) | Memory Safety, Buffer Bug, Debugging ও Mitigation |
-| ৫ | [Web & Application Security](chapters/05-web-security/README.md) | HTTP, Session, Access Control ও Common Web Vulnerability |
-| ৬ | [Malware Fundamentals & Analysis](chapters/06-malware-analysis/README.md) | Safe Lab, Static/Dynamic Analysis ও Malware Behavior |
-| ৭ | [Reverse Engineering Fundamentals](chapters/07-reverse-engineering/README.md) | ELF, Disassembly, GDB ও Ghidra |
-| ৮ | [Defense, Detection & Incident Response](chapters/08-defense-detection/README.md) | Logging, IoC, Detection Rule ও Incident Response |
+## Categories & Roadmaps
 
-প্রতিটি অধ্যায় আলাদা করে পড়া যায়, তবে Foundations এবং Networking-এর ধারণা পরবর্তী অধ্যায়গুলো বুঝতে বিশেষভাবে সাহায্য করবে।
+All 15 category roadmaps are represented below. Each category README is its index and links to planned chapter folders. Chapter files currently define scope and learning goals; full tutorials, prerequisite explanations, and labs will be authored and reviewed incrementally.
 
-## এই Repository কাদের জন্য?
+| # | Category | Scope | Roadmap |
+|---|---|---|---|
+| 1 | **Foundations of Computer & Security** | Computing, programming, operating-system, networking, and security fundamentals. | [Open roadmap](./categories/01-foundations-of-computer-and-security/README.md) |
+| 2 | **Low-Level Security & Exploitation** | Memory corruption, binary execution, exploitation mechanics, debugging, mitigations, and secure native code. | [Open roadmap](./categories/02-low-level-security-and-exploitation/README.md) |
+| 3 | **Operating System Security** | Linux and Windows security architecture, privilege boundaries, isolation, local attack paths, auditing, and hardening. | [Open roadmap](./categories/03-operating-system-security/README.md) |
+| 4 | **Networking** | Network fundamentals, protocol behavior, packet analysis, network attacks, monitoring, and defense. | [Open roadmap](./categories/04-networking/README.md) |
+| 5 | **Web & API Security** | HTTP, browser security boundaries, web vulnerabilities, API authorization, secure implementation, and testing. | [Open roadmap](./categories/05-web-and-api-security/README.md) |
+| 6 | **Identity, Authentication & Application Security** | Identity, credentials, authentication, authorization, sessions, federation, application trust, and related attacks. | [Open roadmap](./categories/06-identity-authentication-and-application-security/README.md) |
+| 7 | **Cryptography & Applied Cryptography** | Cryptographic building blocks, protocols, key management, implementation pitfalls, and verification. | [Open roadmap](./categories/07-cryptography-and-applied-cryptography/README.md) |
+| 8 | **Reverse Engineering** | Executable formats, static/dynamic analysis, disassembly, debugging, software behavior, and binary inspection. | [Open roadmap](./categories/08-reverse-engineering/README.md) |
+| 9 | **Malware Analysis** | Safe malware triage, static/dynamic behavior analysis, indicators, detection, and defensive reporting. | [Open roadmap](./categories/09-malware-analysis/README.md) |
+| 10 | **Cloud Security** | Cloud identity, infrastructure, workload, storage, network, control-plane security, monitoring, and misconfiguration analysis. | [Open roadmap](./categories/10-cloud-security/README.md) |
+| 11 | **Container & Kubernetes Security** | Container isolation, image/build security, Kubernetes architecture, workload controls, runtime threats, and defense. | [Open roadmap](./categories/11-container-and-kubernetes-security/README.md) |
+| 12 | **Wireless & Radio Network Security** | RF fundamentals, Wi-Fi/Bluetooth protocols, wireless assessment, traffic analysis, and defensive monitoring. | [Open roadmap](./categories/12-wireless-and-radio-network-security/README.md) |
+| 13 | **Mobile & IoT Security** | Mobile platforms, embedded devices, firmware, device communication, and IoT defense. | [Open roadmap](./categories/13-mobile-and-iot-security/README.md) |
+| 14 | **Detection, Incident Response & Digital Forensics** | Security telemetry, detection engineering, alert triage, incident handling, evidence preservation, and forensic analysis. | [Open roadmap](./categories/14-detection-incident-response-and-digital-forensics/README.md) |
+| 15 | **Security Engineering & Secure Design** | Threat modeling, secure architecture/coding, software supply chain, security testing, and continuous verification. | [Open roadmap](./categories/15-security-engineering-and-secure-design/README.md) |
 
-যারা Cybersecurity-কে শুধু Tool ব্যবহারের মধ্যে সীমাবদ্ধ রাখতে চান না, বরং এর প্রযুক্তিগত ভিত্তি বুঝতে চান, তাদের জন্য এই Repository।
+## Chapter & Content Standards
 
-শুরুতে Programming, Networking বা Operating Systems সম্পর্কে কিছুটা ধারণা থাকলে সুবিধা হবে। তবে শেখার পথটি এমনভাবে সাজানো হয়েছে, যাতে প্রয়োজনীয় ভিত্তি ধীরে ধীরে তৈরি করা যায়। কোনো গুরুত্বপূর্ণ ধারণা আগে ব্যাখ্যা না করে ধরে নেওয়া হবে না।
+- [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md) defines repository-wide chapter structure, per-chapter prerequisite files, attack-folder organization, and lab expectations.
+- [Agent Content Review Guide](AGENT_CONTENT_REVIEW.md) defines the mandatory chapter-by-chapter review process, including writing quality, terminology, Mermaid correctness, and beginner comprehension.
 
-## কী শিখব?
+## Learning Order
 
-### 1. Foundations
-- C Programming এবং Memory Management
-- Linux ও Operating System Internals
-- Process, Thread এবং System Calls
-- Computer Architecture ও Assembly-এর ভিত্তি
+Category roadmaps are learning guides, not rigid prerequisite chains. Every chapter must distinguish **Must know before starting**, **Needed for a specific section**, and **Optional background**. A learner may enter a later chapter once its actual prerequisites are met.
 
-### 2. Networking & Reconnaissance
-- TCP/IP, DNS, HTTP এবং Socket
-- Host, Port ও Service Discovery
-- Passive ও Active Reconnaissance
-- Packet Analysis এবং Network Security
+## Safety & Responsible Learning
 
-### 3. Low-level Security
-- Memory Layout, Stack ও Heap
-- Buffer Overflow ও Integer-related Bugs
-- Assembly এবং Binary Fundamentals
-- Debugging ও Compiler/OS Mitigations
+- Practice only on systems you own, purpose-built isolated labs, or systems for which you have explicit authorization.
+- Keep malware and exploit demonstrations inside controlled, disposable environments.
+- Every lab must state scope, prerequisites, setup, expected observations, cleanup, and defensive learning outcome.
+- Do not use this repository to access, disrupt, or collect data from third-party systems without authorization.
 
-### 4. Web & Application Security
-- HTTP ও Browser Fundamentals
-- Authentication ও Session Security
-- Access Control, Injection, XSS ও CSRF
-- Secure Coding এবং Testing
+## Development Roadmap
 
-### 5. Malware Analysis
-- Malware Fundamentals ও Common Behaviors
-- File ও Process Behavior Analysis
-- Static ও Dynamic Analysis
-- Malware Indicators এবং Safe Lab Practice
+1. Establish and validate the category and chapter map.
+2. Develop **Low-Level Security & Exploitation** first, including its shared foundations and separate attack chapters.
+3. Complete one chapter at a time: prerequisites, explanation, diagrams, hands-on work, defense, and review.
+4. Validate learning flow and cross-category dependencies before expanding to the next category.
 
-### 6. Reverse Engineering
-- Executable ও Binary Fundamentals
-- ELF Structure
-- Disassembly ও Decompilation
-- Debugging এবং Program Behavior Analysis
-
-### 7. Defense & Detection
-- Logging ও Monitoring
-- Indicators of Compromise (IoC)
-- Detection Rules ও Alert Triage
-- Hardening এবং Incident Response
-
----
-
-## প্রতিটি Chapter যেভাবে সাজানো
-
-প্রতিটি Chapter-এ বিষয় অনুযায়ী থাকবে:
-
-1. **শেখার লক্ষ্য:** অধ্যায় শেষে কী বুঝতে বা করতে পারবে।
-2. **মূল ধারণা:** বিষয়টি কী, কেন প্রয়োজন এবং কোথায় ব্যবহৃত হয়।
-3. **ভেতরের কাজ:** Operating System, Network বা Hardware-এর কোন অংশ কীভাবে কাজ করছে।
-4. **Visualization:** Mermaid Flowchart, Sequence Diagram বা Architecture Diagram।
-5. **Hands-on Exercise:** ছোট পরীক্ষা ও Code Example।
-6. **Build a Tool:** শেখা ধারণা দিয়ে ছোট Tool তৈরি।
-7. **Analysis:** Tool বা Technique-এর আচরণ পর্যবেক্ষণ ও ব্যাখ্যা।
-8. **Detection & Defense:** সংশ্লিষ্ট ঝুঁকি শনাক্ত ও প্রতিরোধ।
-9. **Self-assessment:** নিজের বোঝাপড়া যাচাই করার প্রশ্ন।
-10. **References:** নির্ভরযোগ্য Documentation, Book, Research Paper ও অন্যান্য Resource।
-
-শুধু Topic-এর নাম বলে এগিয়ে যাওয়া এই Repository-র উদ্দেশ্য নয়। প্রতিটি নতুন Technical Term-এর অর্থ, প্রয়োজনীয় Background এবং বাস্তব উদাহরণ ব্যাখ্যা করার চেষ্টা করা হবে।
-
-## Hands-on Projects
-
-ধাপে ধাপে যেসব Project তৈরি করা হবে, তার মধ্যে রয়েছে:
-
-| পর্যায় | Project-এর উদাহরণ | কী শিখবে |
-|---|---|---|
-| Beginner | TCP Port Checker | Socket ও TCP Connection |
-| Beginner | Local Echo Client/Server | Client-Server Communication |
-| Beginner | File Integrity Monitor | Hash ও File Monitoring |
-| Intermediate | ELF Inspector | Executable File Structure |
-| Intermediate | Memory Bug Demonstrator | Memory Safety ও Sanitizer |
-| Intermediate | Secure Notes API | Authentication ও Authorization |
-| Intermediate | Benign Behavior Simulator | File ও Process Event |
-| Advanced | Lab Event Detector | Behavior-based Detection |
-
-Project-এর জটিলতা ধাপে ধাপে বাড়বে। কোনো Project-এর নাম Advanced হলেই সেটি আগে থেকে ধরে নেওয়া হবে না; প্রয়োজনীয় ধারণা শেখার পর সেটিতে যাওয়া হবে।
-
-## নিরাপদে শেখার নীতি
-
-Offensive Security শেখার সময় নিরাপত্তা ও দায়িত্বশীলতার বিষয়টি শুরু থেকেই গুরুত্বপূর্ণ।
-
-- সব Experiment নিজের Lab, Local Machine বা অনুমোদিত Training Environment-এ করা হবে।
-- Malware-সংক্রান্ত কাজ Isolated Virtual Machine বা উপযুক্ত Sandbox-এ সীমাবদ্ধ থাকবে।
-- বাস্তব ব্যক্তি, প্রতিষ্ঠান বা অনুমতি ছাড়া কোনো System-এ পরীক্ষা করা হবে না।
-- ক্ষতিকর কার্যক্রম চালানোর উপযোগী Code-এর বদলে নিরাপদ Simulation, Controlled Demonstration এবং Analysis ব্যবহার করা হবে।
-- প্রতিটি প্রাসঙ্গিক Attack Technique-এর সঙ্গে Detection ও Defense শেখা হবে।
-
-**লক্ষ্য হলো দুর্বলতা বোঝা এবং নিরাপত্তা উন্নত করা, অন্যের System বা Data ক্ষতিগ্রস্ত করা নয়।**
-
-## শেখার জন্য প্রয়োজনীয় Tools
-
-শেখার বিষয় অনুযায়ী প্রয়োজনীয় Tools পরিচয় করিয়ে দেওয়া হবে:
-
-- Linux Virtual Machine
-- C Compiler ও Go Toolchain
-- GDB
-- Wireshark
-- Ghidra
-- Docker
-- Git
-
-সব Tool একসঙ্গে ইনস্টল করার প্রয়োজন নেই। কোনো Chapter-এ যে Tool দরকার, সেই Chapter-এই তার ব্যবহার ও প্রয়োজনীয় Setup ব্যাখ্যা করা হবে।
-
-## References & Learning Resources
-
-- [MITRE ATT&CK](https://attack.mitre.org/) — বাস্তব জগতের Adversary Tactics ও Techniques বোঝার জন্য।
-- [PortSwigger Web Security Academy](https://portswigger.net/web-security) — Web Security শেখা ও অনুশীলনের জন্য।
-- [OWASP](https://owasp.org/) — Application Security ও Secure Development-এর জন্য।
-- [Ghidra](https://ghidra-sre.org/) — Reverse Engineering-এর জন্য।
-- [Wireshark Documentation](https://www.wireshark.org/docs/) — Network Protocol ও Packet Analysis-এর জন্য।
-
-বই, Official Documentation, Research Paper এবং Security Researcher-দের প্রকাশিত বিশ্লেষণও প্রয়োজন অনুযায়ী যুক্ত করা হবে।
-
-## কীভাবে পড়বে?
-
-1. Chapter-এর Concept ও Diagram ভালোভাবে বোঝো।
-2. Command ও Code নিজে চালিয়ে দেখো।
-3. Exercise-এর Output কেন এমন হলো, তা ব্যাখ্যা করার চেষ্টা করো।
-4. Mini Project নিজে Implement করো।
-5. নিজের ভাষায় Findings লিখে রাখো।
-6. Self-assessment-এর প্রশ্নগুলোর উত্তর দিতে পারলে পরের অধ্যায়ে যাও।
-
-কোনো Code শুধু Copy-Paste করে চালিয়ে দেওয়া এই Repository-র উদ্দেশ্য নয়। প্রতিটি গুরুত্বপূর্ণ অংশ কেন লেখা হয়েছে এবং কীভাবে কাজ করে, সেটি বোঝার চেষ্টা করো।
-
-## Repository-এর বর্তমান অবস্থা
-
-প্রাথমিক Learning Path-এর আটটি Chapter তৈরি করা হয়েছে। এগুলো একটি ভিত্তি তৈরি করে; Security-র প্রতিটি বিষয় সম্পূর্ণভাবে শেষ করে না। পরবর্তী ধাপে প্রতিটি Chapter-এর Practice, Code Exercise, Challenge এবং Project আরও সমৃদ্ধ করা হবে।
-
-**শেষ লক্ষ্য:** Security Tool শুধু ব্যবহার করতে পারা নয়, নিজের হাতে তৈরি করতে পারা; তার ভেতরের Mechanism বুঝতে পারা; এবং সেই Technique শনাক্ত ও প্রতিরোধ করতে পারা।
+This repository currently contains the learning architecture and chapter plans, not completed content for all categories.
