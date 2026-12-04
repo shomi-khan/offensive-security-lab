@@ -33,7 +33,7 @@
 ## Chapter Organization
 
 সব category ও chapter-এর জন্য প্রযোজ্য content organization standard আলাদা guide-এ রাখা হয়েছে: [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md)। প্রতিটি category তার নিজস্ব taxonomy ও learning sequence অনুসরণ করতে পারবে, তবে shared content expectations বজায় রাখতে হবে।
-## Security categories
+## Categories
 
 নিচে repository-তে অন্তর্ভুক্ত করার জন্য নির্ধারিত category-গুলো এবং প্রতিটির প্রস্তাবিত learning roadmap দেওয়া হলো। Roadmap-গুলো বিষয়গুলোর dependency মাথায় রেখে সাজানো; এগুলো কোনো নির্দিষ্ট সময়সীমা বা completion claim নয়।
 
@@ -248,7 +248,7 @@ Container isolation থেকে শুরু করে Kubernetes control plane
 9. Runtime detection, audit এবং cluster hardening
 10. Isolated Kubernetes security labs
 
-### 12. Wireless & Radio Networking
+### 12. Wireless & Radio Network Security
 
 Wireless communication-এর basic mechanics এবং সংশ্লিষ্ট security model।
 
