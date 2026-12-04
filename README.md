@@ -2,438 +2,112 @@
 
 **বাংলা Offensive Security Knowledge ও Hands-on Learning Repository**
 
-এই repository-র লক্ষ্য offensive security-কে বিচ্ছিন্ন attack command বা tool-এর তালিকা হিসেবে নয়, বরং একটি পূর্ণাঙ্গ knowledge discipline হিসেবে শেখানো। এখানে computer ও system foundations, vulnerability mechanics, attack techniques, hands-on exploitation, investigation, detection এবং defense একসঙ্গে শেখানো হবে, সবসময় নিরাপদ ও অনুমোদিত lab-এর মধ্যে।
+এই repository-র লক্ষ্য Offensive Security-কে শুধু attack command বা tool ব্যবহারের মধ্যে সীমাবদ্ধ না রেখে এর technical foundations, vulnerability mechanics, attack techniques, investigation, detection এবং defense গভীরভাবে শেখানো।
 
-এখানে প্রতিটি category হবে একটি স্বয়ংসম্পূর্ণ learning space। প্রতিটি category-এর chapter-গুলো repository-wide content standard অনুসরণ করবে, তবে category-এর নিজস্ব বিষয় ও taxonomy অনুযায়ী organize হবে। প্রয়োজনীয় prerequisite, theory, code, visualization এবং lab সংশ্লিষ্ট learning space-এই পাওয়া যাবে।
+এটি বিচ্ছিন্ন tutorial-এর সংগ্রহ নয়। প্রতিটি **Category** হবে একটি coherent learning space। সেখানে প্রয়োজনীয় foundation, chapter, hands-on lab এবং challenge পরস্পরের সঙ্গে সম্পর্কিতভাবে সাজানো হবে। সব practice হবে নিজের system, isolated lab অথবা স্পষ্ট অনুমতিপ্রাপ্ত environment-এ।
 
-> **শেখার নীতি: Attack First, Understand Deeply, Defend Effectively.** প্রথমে একটি বাস্তবসম্মত attack scenario নিরাপদ lab-এ execute করে ফলাফল দেখা হবে। তারপর কৌতূহল থেকে attack-এর mechanics, প্রয়োজনীয় technical background ও internals শেখা হবে। সবশেষে detection, mitigation এবং defense অনুশীলন করা হবে।
+## Learning Philosophy
 
----
+> **Attack First, Understand Deeply, Defend Effectively.**
 
+যেখানে topic-এর জন্য উপযুক্ত, সেখানে শেখার default flow হবে:
 
-## Learning Philosophy: Attack First, Understand Deeply, Defend Effectively
+1. **Attack:** নিরাপদ lab-এ একটি বাস্তবসম্মত scenario execute করা।
+2. **Observe:** output, system state, logs, packets বা debugger-এর মাধ্যমে কী ঘটেছে দেখা।
+3. **Understand:** ফলাফলের পেছনের technical concepts ও internals শেখা।
+4. **Defend:** weakness শনাক্ত করা, fix বা mitigation প্রয়োগ করা এবং সেটি verify করা।
+5. **Practice:** নতুন scenario-তে নিজের বোঝাপড়া প্রয়োগ করা।
 
-এই repository-তে শেখার default order হবে **Attack → Observation → Understanding → Defense**। শুরুতেই দীর্ঘ theoretical chapter পড়তে হবে না। প্রথমে ছোট একটি বাস্তবসম্মত scenario-তে attack execute করে ফলাফল দেখা হবে; এরপর সেই ফলাফলের পেছনের mechanism ও theory গভীরভাবে শেখা হবে।
+Attack-first মানে prerequisite বাদ দেওয়া নয়। Attack নিরাপদে ও অর্থপূর্ণভাবে শুরু করতে যে foundation আগে জানা জরুরি, সেটুকু আগে শেখানো হবে। গভীর technical explanation প্রয়োজন অনুযায়ী observation-এর পরে আসবে। আর সব topic attack-based নয়, তাই category-এর বিষয় অনুযায়ী learning sequence বদলাতে পারে।
 
-প্রতিটি topic বা learning unit-এ যথাসম্ভব এই flow অনুসরণ করা হবে:
+## Who Is This For?
 
-1. **Attack Scenario:** কী পরীক্ষা করা হবে, target কী এবং lab-এর scope কী, তা বোঝানো।
-2. **Minimum Prerequisites:** attack শুরু করতে একান্ত প্রয়োজনীয় command, setup বা ধারণা সংক্ষেপে দেওয়া। প্রয়োজনীয় background-এর অভাবে যেন learner শুরুতেই আটকে না যায়।
-3. **Hands-on Attack:** intentionally vulnerable program, benign sample বা isolated lab target-এ attack execute করা।
-4. **Observe & Investigate:** output, crash, state change, logs, packets বা debugger-এর observation নথিবদ্ধ করা।
-5. **Understand the Internals:** attack কেন এবং কীভাবে কাজ করেছে, তার পেছনের programming, OS, memory, CPU, protocol বা application mechanics শেখা।
-6. **Explore the Technique:** attack-এর সীমা, variant, prerequisites এবং exploitability বোঝা; প্রয়োজন অনুযায়ী controlled lab-এ আরও পরীক্ষা করা।
-7. **Detection & Defense:** attack শনাক্ত করা, root cause ঠিক করা, mitigation প্রয়োগ এবং fix verify করা।
-8. **Challenge:** সামান্য পরিবর্তিত scenario-তে স্বাধীনভাবে analysis ও defense প্রয়োগ করা।
+যারা Cybersecurity-কে শুধু tool চালানো বা vulnerability-এর নাম মুখস্থ করার বিষয় হিসেবে দেখতে চান না, বরং computer systems, software, networks এবং security failure-এর ভেতরের mechanics বুঝতে চান, তাদের জন্য এই Knowledge Hub।
 
-**গুরুত্বপূর্ণ:** Attack-first মানে background বাদ দেওয়া নয়। Attack শুরু করার জন্য যতটুকু prerequisite অপরিহার্য, সেটুকু আগে দেওয়া হবে; গভীর background attack-এর ফলাফল দেখার পর শেখানো হবে। কোনো topic-এর dependency যদি attack execute করতে বাধা দেয়, প্রয়োজনীয় foundation আগে শেখানো হবে।
+Programming, Operating Systems এবং Networking-এর প্রাথমিক ধারণা থাকলে সুবিধা হবে। তবে কোনো chapter শুরু করার আগে তার প্রয়োজনীয় prerequisite স্পষ্টভাবে দেখানো হবে। আগের সব chapter শেষ করা বাধ্যতামূলক নয়।
 
-সব lab কেবল নিজের system, purpose-built vulnerable target, isolated VM/container/network অথবা স্পষ্ট অনুমতিপ্রাপ্ত environment-এ চালানো হবে। বাস্তব third-party target-এ অননুমোদিত পরীক্ষা এই learning path-এর অংশ নয়।
+## Knowledge Hub Structure
 
-## Chapter Organization
+Repository-র learning structure:
 
-সব category ও chapter-এর জন্য প্রযোজ্য content organization standard আলাদা guide-এ রাখা হয়েছে: [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md)। প্রতিটি category তার নিজস্ব taxonomy ও learning sequence অনুসরণ করতে পারবে, তবে shared content expectations বজায় রাখতে হবে।
-## Categories
-
-নিচে repository-তে অন্তর্ভুক্ত করার জন্য নির্ধারিত category-গুলো এবং প্রতিটির প্রস্তাবিত learning roadmap দেওয়া হলো। Roadmap-গুলো বিষয়গুলোর dependency মাথায় রেখে সাজানো; এগুলো কোনো নির্দিষ্ট সময়সীমা বা completion claim নয়।
-
-### 1. Foundations of Computer & Security
-
-Security-র অন্যান্য category বুঝতে যে shared foundation দরকার।
-
-**Roadmap**
-
-1. Number systems, binary, hexadecimal এবং data representation
-2. Programming fundamentals: C, memory, pointers, compilation
-3. Computer organization: CPU, registers, instructions, memory hierarchy
-4. Operating system fundamentals: process, thread, system call, virtual memory
-5. Linux command line, filesystem, permissions এবং process tools
-6. Networking fundamentals: IP, TCP, UDP, DNS, HTTP, sockets
-7. Scripting ও automation: Python, Bash এবং প্রয়োজনমতো Go
-8. Debugging, tracing, logging এবং command-line tooling
-9. Security principles: trust boundary, attack surface, threat modeling, least privilege
-
-### 2. Low-Level Security & Exploitation
-
-এই category-এ প্রতিটি attack-এর জন্য আলাদা folder থাকবে এবং folder-এর নাম হবে attack-এর পরিচিত নাম অনুযায়ী। প্রতিটি attack folder-এর learning sequence, lab expectation, defense এবং prerequisite management repository-wide [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md) অনুসরণ করবে।
-
-**Roadmap**
-
-**A. Attack Roadmap (সহজ থেকে কঠিন)**
-
-নিচের roadmap একটি progressive learning path। Attack-এর variant, exploitation goal, technical dependency ও mitigation অনুযায়ী বাস্তব difficulty বদলাতে পারে। এটি rigid prerequisite chain নয়; প্রতিটি attack-এর প্রকৃত prerequisite সংশ্লিষ্ট chapter-এ আলাদা করে উল্লেখ করতে হবে।
-
-**Level 1: Beginner**
-
-1. **Stack Buffer Overflow** — Stack-এ buffer boundary অতিক্রম করলে কী ঘটে, তা দিয়ে memory corruption-এর প্রাথমিক ধারণা তৈরি।
-2. **Out-of-Bounds Read/Write** — নির্ধারিত array বা buffer boundary-এর বাইরে read/write-এর ফলাফল বোঝা।
-3. **Integer Overflow/Underflow** — integer arithmetic wraparound কীভাবে size calculation, allocation বা bounds-checking-এ vulnerability তৈরি করতে পারে।
-
-**Level 2: Intermediate**
-
-4. **Format-String Vulnerability** — C-এর formatted I/O ও variadic function ব্যবহারের ভুল থেকে কীভাবে unintended memory access ঘটতে পারে।
-5. **Heap Buffer Overflow** — Heap allocation, adjacent memory এবং allocator behavior-এর সঙ্গে memory corruption বোঝা।
-
-**Level 3: Advanced**
-
-6. **Double-Free** — Heap memory lifecycle ও allocator state-এর ভুল ব্যবস্থাপনার প্রভাব বোঝা।
-7. **Use-After-Free** — Object lifetime, dangling pointer এবং freed memory পুনর্ব্যবহারের জটিলতা বিশ্লেষণ।
-
-প্রতিটি attack-এর prerequisite dependency, minimum knowledge, shared foundation এবং next-step connection সংশ্লিষ্ট chapter-এ [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md) অনুযায়ী উল্লেখ করতে হবে।
-
-**B. Shared Foundations (প্রয়োজন অনুযায়ী গভীরে শেখা)**
-
-1. C programming for systems: pointers, arrays, structs, strings, function calls
-2. Data representation, endianness, alignment এবং integer behavior
-3. Process memory layout: text, data, BSS, heap ও stack
-4. Stack frame, calling conventions, CPU registers এবং assembly fundamentals
-5. Linux process internals, system calls এবং executable formats
-6. GDB, disassembly, core dump ও debugging workflow
-7. Memory allocator ও heap behavior
-8. Compiler behavior এবং memory-safety protections
-
-**C. Exploitation Mechanics & Mitigations**
-
-1. Crash analysis, root-cause analysis এবং exploitability assessment
-2. Attack primitive, constraints ও impact বোঝা
-3. ASLR, NX/DEP, stack canaries, PIE, RELRO ও control-flow protections
-4. Secure C coding, bounds checking, safer APIs ও compiler hardening
-5. Vulnerability remediation, regression testing এবং mitigation verification
-
-Foundations-এর বিষয়গুলো attack-এর আগে পুরোপুরি শেষ করতে হবে না। কোনো attack শুরু করার জন্য যেটুকু prerequisite অপরিহার্য, সেটুকু আগে শেখানো হবে; attack execute ও observe করার পর প্রয়োজনীয় internals গভীরভাবে ব্যাখ্যা করা হবে। একই foundation একাধিক attack-এ লাগলে সেটি shared foundation হিসেবে রাখা হবে, যাতে অকারণে একই বিষয় বারবার লেখা না হয়।
-
-### 3. Operating System Security
-
-Operating system-এর security boundary, privilege model এবং isolation বোঝা।
-
-**Roadmap**
-
-1. Users, groups, permissions ও access-control model
-2. Processes, threads, signals এবং inter-process communication
-3. Linux capabilities, namespaces ও privilege boundaries
-4. Filesystem security, mount options এবং special permissions
-5. System calls, kernel-user boundary ও kernel attack surface
-6. Service hardening, sandboxing ও resource isolation
-7. Windows security architecture ও access tokens
-8. OS misconfiguration ও local security assessment
-9. Hardening, auditing এবং verification labs
-
-### 4. Networking
-
-Networking fundamentals থেকে শুরু করে network protocols, traffic analysis, network security এবং সংশ্লিষ্ট attack ও defense শেখা।
-
-**Roadmap**
-
-1. Ethernet, ARP, switching এবং network segmentation
-2. IPv4/IPv6, subnetting, routing ও ICMP
-3. TCP/UDP internals, connection lifecycle ও common failure modes
-4. DNS, DHCP এবং core network services
-5. HTTP/TLS-এর network-level behavior
-6. Packet capture ও analysis with Wireshark/tcpdump
-7. Port/service discovery ও network mapping in authorized labs
-8. Firewall, ACL, NAT, VPN ও network access control
-9. Network attacks-এর mechanics ও safe lab demonstrations
-10. Network monitoring, detection এবং segmentation defense
-
-### 5. Web & API Security
-
-Browser, server, application এবং API-র trust boundary ও security failure বোঝা।
-
-**Roadmap**
-
-1. Browser-server model, HTTP request/response ও headers
-2. Cookies, sessions, authentication এবং authorization
-3. Same-origin policy, CORS এবং browser security model
-4. Input handling, output encoding ও injection fundamentals
-5. SQL/NoSQL injection এবং query construction
-6. XSS, CSRF, SSRF ও request smuggling-এর mechanics
-7. Access-control flaws, IDOR/BOLA এবং privilege escalation
-8. File upload, path traversal ও deserialization risks
-9. API authentication, rate limiting এবং business-logic flaws
-10. Secure coding, testing ও remediation labs
-
-### 6. Identity, Authentication & Application Security
-
-User identity, credential lifecycle, authorization model এবং application-level trust decisions।
-
-**Roadmap**
-
-1. Authentication বনাম authorization
-2. Password storage, hashing, salting ও password policy
-3. MFA, passkeys এবং account recovery
-4. Session lifecycle, token design ও revocation
-5. OAuth 2.0, OpenID Connect এবং JWT-এর সঠিক ব্যবহার
-6. Role-based ও attribute-based access control
-7. Secrets management এবং service identity
-8. Common identity implementation failures
-9. Secure design ও verification labs
-
-### 7. Cryptography & Applied Cryptography
-
-Cryptographic primitive-এর mathematical intuition থেকে শুরু করে বাস্তব software-এ সেগুলোর সঠিক প্রয়োগ।
-
-**Roadmap**
-
-1. Cryptography-র লক্ষ্য: confidentiality, integrity, authenticity
-2. Entropy, randomness এবং threat model
-3. Hash functions, MAC ও password hashing
-4. Symmetric encryption এবং authenticated encryption
-5. Public-key cryptography ও key exchange
-6. Digital signatures ও certificate chain
-7. TLS-এর cryptographic building blocks
-8. Key management, rotation ও storage
-9. Common cryptographic misuse এবং secure implementation labs
-
-### 8. Reverse Engineering
-
-কোনো executable বা software-এর source code ছাড়াই তার structure ও behavior বোঝা।
-
-**Roadmap**
-
-1. Compilation, linking এবং executable formats
-2. ELF/PE structure ও loader behavior
-3. Static analysis: strings, symbols, sections ও disassembly
-4. Dynamic analysis: debugger, tracing ও runtime observation
-5. Assembly reading এবং control-flow reconstruction
-6. Function identification ও data-flow analysis
-7. Basic binary patching in controlled samples
-8. Reverse-engineering workflow ও case studies
-
-### 9. Malware Analysis
-
-ক্ষতিকর software কীভাবে কাজ করে তা নিরাপদে পর্যবেক্ষণ, শ্রেণিবদ্ধ ও বিশ্লেষণ করা। এখানে focus থাকবে analysis, detection এবং containment-এ।
-
-**Roadmap**
-
-1. Malware analysis lab isolation ও safety model
-2. Static triage: hashes, metadata, strings ও file type
-3. Dynamic analysis: process, filesystem, registry ও network behavior
-4. System-call tracing এবং behavioral observation
-5. Persistence ও execution techniques-এর defensive analysis
-6. Malware configuration ও indicators extraction
-7. YARA rules এবং behavioral detection
-8. Incident analysis, containment ও reporting
-9. Benign samples ও purpose-built simulations দিয়ে practice
-
-### 10. Cloud Security
-
-Cloud infrastructure-এর identity, network, storage, compute এবং control-plane security।
-
-**Roadmap**
-
-1. Cloud shared-responsibility model
-2. IAM, roles, policies ও service identities
-3. Virtual networks, routing, firewall ও private connectivity
-4. Object storage ও data exposure risks
-5. Compute instances, metadata services ও workload identity
-6. Secrets, key management ও encryption
-7. Logging, audit trails ও cloud detection
-8. Misconfiguration assessment in sandbox accounts
-9. Secure architecture ও remediation projects
-
-### 11. Container & Kubernetes Security
-
-Container isolation থেকে শুরু করে Kubernetes control plane, workload ও supply-chain security।
-
-**Roadmap**
-
-1. Container image, runtime এবং Linux isolation primitives
-2. Namespaces, cgroups ও capabilities
-3. Image layers, registries ও image provenance
-4. Dockerfile ও runtime hardening
-5. Kubernetes architecture: API server, etcd, scheduler, kubelet
-6. Authentication, authorization ও RBAC
-7. Pods, networking, secrets ও service accounts
-8. Security contexts, admission controls ও network policies
-9. Runtime detection, audit এবং cluster hardening
-10. Isolated Kubernetes security labs
-
-### 12. Wireless & Radio Network Security
-
-Wireless communication-এর basic mechanics এবং সংশ্লিষ্ট security model।
-
-**Roadmap**
-
-1. Radio, frequency, channels ও wireless terminology
-2. Wi-Fi architecture এবং 802.11 basics
-3. WPA2/WPA3 authentication ও encryption model
-4. Wireless discovery ও packet analysis
-5. Rogue access point ও evil-twin risks-এর defensive understanding
-6. Bluetooth/BLE security fundamentals
-7. Wireless monitoring, hardening ও authorized lab exercises
-
-### 13. Mobile & IoT Security
-
-Mobile application, device এবং embedded environment-এর attack surface ও defensive controls।
-
-**Roadmap**
-
-1. Android/iOS security architecture overview
-2. Mobile application package ও application components
-3. Local storage, permissions এবং inter-process communication
-4. Mobile network traffic ও certificate validation
-5. Mobile authentication ও API integration risks
-6. Firmware, boot process এবং embedded Linux basics
-7. IoT protocols ও device identity
-8. Firmware analysis এবং safe device labs
-9. Secure configuration, update ও lifecycle practices
-
-### 14. Detection, Incident Response & Digital Forensics
-
-Attack-এর evidence সংগ্রহ, behavior শনাক্ত, incident investigate এবং recovery করা।
-
-**Roadmap**
-
-1. Security telemetry: logs, events, metrics ও traces
-2. Endpoint ও network indicators
-3. Detection engineering fundamentals
-4. SIEM concepts, queries ও alert lifecycle
-5. Sigma/YARA rules এবং detection validation
-6. Incident triage, scoping ও containment
-7. Disk, memory ও network forensics fundamentals
-8. Evidence handling এবং chain of custody
-9. Incident response lifecycle ও post-incident learning
-10. Purple-team exercises ও detection improvement
-
-### 15. Security Engineering & Secure Design
-
-Security-কে development lifecycle ও system architecture-এর অংশ হিসেবে গড়ে তোলা।
-
-**Roadmap**
-
-1. Threat modeling ও trust-boundary mapping
-2. Secure architecture principles
-3. Secure coding ও code review
-4. Dependency ও software supply-chain security
-5. CI/CD pipeline security
-6. Secrets এবং configuration management
-7. Security testing strategy
-8. Vulnerability management ও patch lifecycle
-9. Security controls-এর effectiveness যাচাই
-
----
-
-## Cross-category Learning Path
-
-সব category-এর জন্য একটিমাত্র বাধ্যতামূলক linear sequence নেই। তবে নতুন শিক্ষার্থীর জন্য নিচের order একটি কার্যকর starting point:
-
-```mermaid
-flowchart TD
-    A["Foundations"] --> B["Operating System Fundamentals"]
-    A --> C["Networking Fundamentals"]
-    B --> D["Low-Level Security"]
-    B --> E["Operating System Security"]
-    C --> F["Networking"]
-    C --> G["Web & API Security"]
-    G --> H["Identity & Application Security"]
-    D --> I["Reverse Engineering"]
-    I --> J["Malware Analysis"]
-    A --> K["Cryptography"]
-    B --> L["Cloud Security"]
-    L --> M["Container & Kubernetes Security"]
-    C --> N["Wireless Security"]
-    B --> O["Mobile & IoT Security"]
-    D --> P["Detection & Forensics"]
-    F --> P
-    G --> P
-    J --> P
-    A --> Q["Security Engineering"]
-    Q --> R["Secure Design & Projects"]
+```text
+Knowledge Hub
+└── Category
+    └── Chapter
+        └── Lab / Challenge
 ```
 
-### কোন পথে এগোবে?
+- **Category:** একটি security discipline-এর learning space এবং তার roadmap।
+- **Chapter:** নির্দিষ্ট concept, vulnerability, attack technique, analysis method বা defensive capability শেখার unit।
+- **Lab / Challenge:** শেখা বিষয় নিরাপদ environment-এ প্রয়োগ, observe, investigate এবং verify করার practice।
 
-- **Low-level ও exploit internals:** Foundations → Low-Level Security → OS Security → Reverse Engineering
-- **Network ও infrastructure:** Foundations → Networking → Cloud Security → Container/Kubernetes Security
-- **Application security:** Foundations → Web & API Security → Identity & Application Security → Security Engineering
-- **Malware ও binary analysis:** Foundations → OS Fundamentals → Reverse Engineering → Malware Analysis → Detection & Forensics
-- **Blue-team ও investigation:** Foundations → Network/OS Fundamentals → Detection & Forensics → Incident Response
+প্রতিটি chapter-এর content organization ও prerequisite ব্যবস্থাপনার বিস্তারিত নিয়ম [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md)-এ রয়েছে।
 
----
+## Categories
 
-## Hands-on Lab-এর নিরাপত্তা নীতি
+এই Knowledge Hub-এ নিচের ১৫টি Category অন্তর্ভুক্ত করার পরিকল্পনা রয়েছে। প্রতিটি Category-র নিজস্ব scope, taxonomy এবং learning sequence থাকবে। Category-গুলোর বিস্তারিত roadmap এই README-তে পুনরাবৃত্তি না করে সংশ্লিষ্ট Category guide-এ রাখা হবে।
 
-এই repository-র lab-গুলো কেবল নিজের system, intentionally vulnerable environment, isolated virtual machine, বা স্পষ্ট অনুমতিপ্রাপ্ত target-এ চালানোর জন্য।
+| # | Category | কী শেখানো হবে |
+|---|---|---|
+| 1 | **Foundations of Computer & Security** | Programming, computer architecture, operating system, networking এবং security-র shared foundations |
+| 2 | **Low-Level Security & Exploitation** | Memory-related vulnerabilities, exploitation mechanics, debugging এবং mitigations |
+| 3 | **Operating System Security** | OS security boundaries, privileges, isolation, hardening এবং local security assessment |
+| 4 | **Networking** | Network fundamentals, protocols, traffic analysis, network attacks, detection এবং defense |
+| 5 | **Web & API Security** | Browser-server interaction, web vulnerabilities, API risks এবং secure implementation |
+| 6 | **Identity, Authentication & Application Security** | Identity, credentials, authentication, authorization, sessions এবং application-level trust |
+| 7 | **Cryptography & Applied Cryptography** | Cryptographic primitives, protocols, key management এবং secure implementation |
+| 8 | **Reverse Engineering** | Executable formats, disassembly, debugging এবং software behavior analysis |
+| 9 | **Malware Analysis** | Safe malware triage, static/dynamic analysis, behavior investigation এবং detection |
+| 10 | **Cloud Security** | Cloud IAM, infrastructure, workload, storage, network এবং control-plane security |
+| 11 | **Container & Kubernetes Security** | Container isolation, images, Kubernetes architecture, workload security এবং runtime defense |
+| 12 | **Wireless & Radio Network Security** | Wireless communication, Wi-Fi/Bluetooth security, traffic analysis এবং monitoring |
+| 13 | **Mobile & IoT Security** | Mobile application, device, firmware, embedded system এবং IoT security |
+| 14 | **Detection, Incident Response & Digital Forensics** | Security telemetry, detection engineering, incident investigation এবং forensic analysis |
+| 15 | **Security Engineering & Secure Design** | Threat modeling, secure architecture, secure coding, supply-chain security এবং verification |
 
+Category guide ও chapter তৈরি হওয়ার সঙ্গে সঙ্গে এই তালিকা থেকে সংশ্লিষ্ট learning space-এ navigation link যুক্ত করা হবে।
+
+## Safety & Responsible Learning
+
+Offensive Security শেখার সময় authorization এবং containment অপরিহার্য।
+
+- সব experiment নিজের system, purpose-built vulnerable target, isolated VM/container/network অথবা স্পষ্ট অনুমতিপ্রাপ্ত environment-এ করতে হবে।
 - কোনো public বা third-party system-এ অনুমতি ছাড়া পরীক্ষা করা যাবে না।
-- Risky experiment isolated VM/container/network-এ চালাতে হবে।
-- Lab-এর আগে prerequisites, scope, expected behavior এবং cleanup steps উল্লেখ করতে হবে।
-- Malware-related exercise হবে controlled sample, benign simulation অথবা defensive analysis-কেন্দ্রিক।
-- কোনো lab যেন বাস্তব system বা অন্যের data ক্ষতিগ্রস্ত করার নির্দেশনা না দেয়।
+- Malware-related practice controlled sample, benign simulation অথবা defensive analysis-এ সীমাবদ্ধ থাকবে।
+- প্রতিটি relevant lab-এ scope, prerequisites, setup, expected observations, cleanup এবং defensive learning outcome উল্লেখ করতে হবে।
+- কোনো exercise যেন বাস্তব system বা অন্যের data ক্ষতিগ্রস্ত করার নির্দেশনা না দেয়।
 
----
+**লক্ষ্য হলো security weakness বোঝা, শনাক্ত করা এবং প্রতিরোধ করা।**
 
 ## Content & Review Standards
 
-এই repository-র content বাংলায় লেখা হবে; প্রয়োজনীয় technical terms English-এ রাখা হবে। প্রতিটি topic এমনভাবে ব্যাখ্যা করতে হবে যেন পাঠক prerequisite থেকে শুরু করে নিজে বুঝতে, পরীক্ষা করতে এবং ফলাফল যাচাই করতে পারে।
+Content বাংলায় লেখা হবে; প্রয়োজনীয় technical terms English-এ রাখা হবে। Explanation হবে beginner-friendly, technically accurate এবং প্রয়োজন অনুযায়ী example, code ও Mermaid visualization-সহ।
 
-Content authoring ও review-এর জন্য agent-দের নির্দেশনা রাখা হবে:
+- [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md) — সব Category ও Chapter-এর content structure, prerequisite এবং lab organization-এর authoritative guide।
+- [Agent Content Review Guide](AGENT_CONTENT_REVIEW.md) — chapter-by-chapter content review criteria ও review workflow।
 
-- [Agent Content Review Guide](AGENT_CONTENT_REVIEW.md)
+## References & Learning Resources
 
-এই guide-এ আপাতত repository-র উদ্দেশ্য, নিশ্চিত content expectations এবং review workflow রাখা হয়েছে। বিস্তারিত review checklist, issue taxonomy ও fix policy পরবর্তী সময়ে repository owner-এর নির্দেশনা অনুযায়ী যুক্ত হবে।
+নিচের resource-গুলো সংশ্লিষ্ট topic শেখা ও যাচাই করার জন্য কাজে লাগবে:
 
----
+- [MITRE ATT&CK](https://attack.mitre.org/) — বাস্তব adversary tactics ও techniques-এর knowledge base।
+- [PortSwigger Web Security Academy](https://portswigger.net/web-security) — Web Security শেখা ও authorized practice।
+- [OWASP](https://owasp.org/) — Application Security ও secure development resources।
+- [Ghidra](https://ghidra-sre.org/) — Reverse Engineering framework।
+- [Wireshark Documentation](https://www.wireshark.org/docs/) — Network protocol ও packet analysis documentation।
 
-## Repository Structure (Target)
+প্রয়োজন অনুযায়ী Official Documentation, books, specifications এবং research papers chapter-এ যুক্ত করা হবে।
 
-প্রতিটি category-এ একাধিক বিস্তারিত topic document থাকবে। নিচেরটি target structure; সব folder ও document একসঙ্গে তৈরি করা হচ্ছে না।
+## Current Status & Roadmap
 
-```text
-.
-├── README.md
-├── AGENT_CONTENT_REVIEW.md
-├── foundations/
-│   ├── README.md
-│   ├── programming/
-│   ├── computer-architecture/
-│   ├── operating-systems/
-│   └── networking/
-├── low-level-security/
-│   ├── README.md
-│   ├── attacks/
-│   │   ├── stack-buffer-overflow/
-│   │   ├── heap-buffer-overflow/
-│   │   ├── out-of-bounds-read-write/
-│   │   ├── integer-overflow/
-│   │   ├── use-after-free/
-│   │   ├── double-free/
-│   │   └── format-string/
-│   └── foundations/
-│       ├── c-programming/
-│       ├── memory-internals/
-│       ├── cpu-and-assembly/
-│       ├── linux-process-internals/
-│       ├── debugging/
-│       └── memory-allocator/
-├── operating-system-security/
-├── network-security/
-├── web-api-security/
-├── identity-application-security/
-├── cryptography/
-├── reverse-engineering/
-├── malware-analysis/
-├── cloud-security/
-├── container-kubernetes-security/
-├── wireless-security/
-├── mobile-iot-security/
-├── detection-incident-response-forensics/
-└── security-engineering/
-```
+বর্তমানে Knowledge Hub-এর repository structure, ১৫টি Category-এর scope এবং category-level learning roadmap নির্ধারণ করা হয়েছে। এটি সম্পূর্ণ learning content-এর দাবি নয়; chapter, lab এবং challenge ধাপে ধাপে তৈরি হবে।
 
-প্রতিটি category-এর নিজস্ব README থাকবে navigation ও roadmap-এর জন্য। বিস্তারিত শেখার উপকরণ থাকবে topic অনুযায়ী আলাদা document-এ; hands-on exercise থাকবে সংশ্লিষ্ট lab folder-এ।
+পরবর্তী কাজের অগ্রাধিকার:
 
----
+1. Category structure ও roadmap অনুযায়ী learning space তৈরি করা।
+2. প্রথমে **Low-Level Security & Exploitation** Category-র foundation ও attack chapters গভীরভাবে তৈরি করা।
+3. প্রতিটি chapter-এ prerequisite, explanation, visualization, hands-on lab এবং defense যুক্ত করা।
+4. নির্ধারিত review criteria অনুযায়ী content review ও validation করা।
+5. শেখার প্রয়োজন অনুযায়ী পরবর্তী Category-গুলো তৈরি এবং cross-category references উন্নত করা।
 
-## কীভাবে এই Hub তৈরি হবে
-
-1. সব category ও cross-category roadmap-এর কাঠামো স্থির রাখা।
-2. একটি category বেছে নিয়ে তার prerequisite map ও detailed content plan তৈরি করা।
-3. Topic ধরে ধরে পূর্ণাঙ্গ content, visualization, code এবং lab যোগ করা।
-4. Beginner perspective থেকে content review করা।
-5. Review-এ পাওয়া issue ঠিক করে category সম্পূর্ণ করা।
-6. পরবর্তী category-এ যাওয়া এবং প্রয়োজন হলে আগের category-এর cross-reference উন্নত করা।
-
-**প্রথম গভীরভাবে তৈরি করার category: Low-Level Security & Exploitation.**
-
-কারণ এই category-এ C, memory, CPU, assembly, operating system এবং debugging-এর মতো foundational বিষয় একসঙ্গে শেখা যায়। এগুলোর জ্ঞান পরবর্তী সময়ে reverse engineering, malware analysis এবং operating-system security শেখার ক্ষেত্রেও কাজে লাগবে।
+**শেষ লক্ষ্য:** শুধু Security Tool ব্যবহার করতে পারা নয়, নিজের হাতে tool তৈরি করা, তার ভেতরের mechanism বোঝা, vulnerability বিশ্লেষণ করা এবং কার্যকর detection ও defense তৈরি করতে পারা।
