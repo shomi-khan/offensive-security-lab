@@ -1,8 +1,10 @@
 # Chapter Organization Guide
 
+এই নির্দেশিকায় সাধারণ ব্যাখ্যা, heading, নির্দেশনা, উদাহরণ এবং diagram-এর label বাংলায় লিখতে হবে। প্রয়োজনীয় technical term ইংরেজিতে রাখা যাবে। Code, command, API, protocol name, configuration key, identifier, file path এবং tool-এর নিজস্ব syntax অপরিবর্তিত রাখতে হবে। কোনো technical term প্রথমবার এলে প্রয়োজনে সহজ বাংলায় তার অর্থ বুঝিয়ে দিতে হবে।
+
 এই document-টি repository-র সব category, chapter ও learning unit-এর authoritative content organization standard। এটি Human contributor এবং AI Agent উভয়ের জন্য প্রযোজ্য। এটি content coverage standard, fixed chapter template নয়। Topic, learning goal এবং category taxonomy অনুযায়ী structure নির্ধারণ করতে হবে। কোনো বিষয় প্রাসঙ্গিক না হলে জোর করে যোগ করার দরকার নেই; তবে অপরিহার্য ব্যাখ্যা বাদ দেওয়া যাবে না।
 
-## 1. Repository → Category → Chapter → Lab
+## ১. Repository → Category → Chapter → Lab
 
 - **Repository:** Knowledge Hub-এর purpose, learning philosophy, safety policy এবং category index।
 - **Category:** একটি security discipline-এর learning space। প্রতিটি category README হবে index/map, যেখানে scope, roadmap এবং chapter links থাকবে।
@@ -11,19 +13,19 @@
 
 প্রতিটি chapter directory-তে README.md এবং prerequisites/ folder থাকবে। Category-র বিষয় অনুযায়ী foundations/, attacks/, analysis/, defense/ বা অন্য group folder ব্যবহার করা যাবে; এগুলো global বাধ্যতামূলক taxonomy নয়।
 
-## 2. প্রত্যেক Chapter-এর Content Standard
+## ২. প্রতিটি Chapter-এর Content Standard
 
-সব chapter-এ একই section বা sequence বাধ্যতামূলক নয়। Topic অনুযায়ী প্রয়োজনীয় বিষয়গুলো অন্তর্ভুক্ত করতে হবে: Overview & Learning Goals, Prerequisites, Context & Motivation, Core Explanation & Internals, Hands-on Practice, Observation & Investigation, Detection & Defense, Labs & Challenges, এবং References & Further Learning। Essential explanation শুধু external link দিয়ে এড়িয়ে যাওয়া যাবে না।
+সব chapter-এ একই section বা sequence বাধ্যতামূলক নয়। Topic অনুযায়ী প্রয়োজনীয় বিষয়গুলো অন্তর্ভুক্ত করতে হবে: সংক্ষিপ্ত পরিচিতি ও শেখার লক্ষ্য, পূর্বজ্ঞান (Prerequisites), প্রেক্ষাপট ও প্রয়োজনীয়তা, মূল ব্যাখ্যা ও ভেতরের কার্যপ্রণালি, হাতে-কলমে অনুশীলন, পর্যবেক্ষণ ও অনুসন্ধান, শনাক্তকরণ ও প্রতিরক্ষা, Lab ও Challenge, এবং তথ্যসূত্র ও পরবর্তী পাঠ। Essential explanation শুধু external link দিয়ে এড়িয়ে যাওয়া যাবে না।
 
-## 3. Learning Order ও Prerequisite Management
+## ৩. শেখার ক্রম ও Prerequisite ব্যবস্থাপনা
 
 - Roadmap সহজ থেকে কঠিন এবং conceptual dependency অনুযায়ী সাজাতে হবে, যেখানে তা অর্থবহ।
 - Difficulty level learning guidance, absolute ranking নয়।
-- প্রতিটি chapter-এ **Must know before starting**, **Needed for a specific section**, এবং **Optional background** আলাদা করতে হবে।
+- প্রতিটি chapter-এ **শুরু করার আগে যা জানা জরুরি**, **নির্দিষ্ট অংশের জন্য প্রয়োজনীয় জ্ঞান**, এবং **ঐচ্ছিক পটভূমি** আলাদা করতে হবে।
 - আগের সব chapter শেষ করাই পরের chapter-এর prerequisite নয়। Learner প্রকৃত prerequisite পূরণ করেই নির্দিষ্ট chapter শুরু করতে পারবে।
 - Shared foundations link করা যাবে; একই explanation অকারণে duplicate করা যাবে না।
 
-## 4. Chapter-level Prerequisites Folder
+## ৪. Chapter-ভিত্তিক Prerequisites Folder
 
 প্রতিটি chapter directory-তে prerequisites/ folder থাকতে হবে। প্রতিটি actual prerequisite-এর জন্য আলাদা Markdown file তৈরি করতে হবে; একাধিক prerequisite এক ফাইলে bundle করা যাবে না।
 
@@ -36,7 +38,7 @@
 - Lab safety বা meaningful execution-এর জন্য অপরিহার্য prerequisite lab-এর আগে চিহ্নিত করতে হবে।
 - Roadmap/scaffold পর্যায়ে prerequisite নির্ধারিত না হলে folder placeholder থাকতে পারে; content authoring-এর সময় প্রকৃত prerequisite files যোগ করতে হবে।
 
-## 5. Attack-based Category ও Folder Organization
+## ৫. Attack-ভিত্তিক Category ও Folder Organization
 
 যে category-তে attack শেখানো হবে, প্রতিটি attack-এর জন্য পরিচিত নাম অনুযায়ী আলাদা chapter directory তৈরি করতে হবে। এক folder-এ একাধিক স্বতন্ত্র attack গুঁজে দেওয়া যাবে না। Non-attack category-তে অপ্রাসঙ্গিক attacks/ folder তৈরি করা যাবে না।
 
@@ -49,13 +51,13 @@
 5. **Protection, Detection & Fix Verification:** prevention, detection, remediation এবং fix verify করা।
 6. **Labs & Challenges:** guided practice, investigation এবং defensive challenge।
 
-Attack-first মানে prerequisite বাদ দেওয়া নয়। প্রতিটি attack chapter-এ **Must know before the lab**, **Learn in this chapter**, **Related foundations**, এবং **Next-step connection** উল্লেখ করতে হবে। Attack roadmap সহজ থেকে কঠিন হতে পারে, কিন্তু rigid prerequisite chain নয়।
+Attack-first মানে prerequisite বাদ দেওয়া নয়। প্রতিটি attack chapter-এ **Lab শুরুর আগে যা জানা জরুরি**, **এই chapter-এ যা শিখবেন**, **সংশ্লিষ্ট ভিত্তিমূলক বিষয়**, এবং **পরবর্তী ধাপের সংযোগ** উল্লেখ করতে হবে। Attack roadmap সহজ থেকে কঠিন হতে পারে, কিন্তু rigid prerequisite chain নয়।
 
-## 6. Lab & Challenge Standard
+## ৬. Lab ও Challenge-এর নিয়ম
 
 প্রতিটি lab-এ objective, learning outcome, authorized scope, safety boundary, prerequisites, environment/setup, steps, expected observations, troubleshooting, cleanup/reset এবং defensive lesson উল্লেখ করতে হবে। কোনো command বা exercise destructive হতে পারে কি না যাচাই না করে safe বলা যাবে না।
 
-## 7. References & Technical Accuracy
+## ৭. তথ্যসূত্র ও Technical Accuracy
 
 - গুরুত্বপূর্ণ technical claim-এর জন্য authoritative source, specification বা official documentation অগ্রাধিকার পাবে।
 - Version-sensitive command, tool behavior এবং protocol claim-এর version/context উল্লেখ করতে হবে।
