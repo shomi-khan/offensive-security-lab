@@ -38,11 +38,53 @@
 - কোনো learner নির্দিষ্ট chapter শিখতে চাইলে তার প্রকৃত prerequisite পূরণ করেই সেখানে যেতে পারবে।
 - Shared concepts-এর জন্য domain-এর উপযুক্ত `foundations/` বা common learning section রাখা হবে; একই লেখা বারবার duplicate করা হবে না।
 
-### 4. Folder & Document Organization
+### 4. Attack-based Category ও Folder Organization
 
-প্রতিটি domain তার বিষয়বস্তুর স্বাভাবিক taxonomy অনুযায়ী chapter organize করবে। যেমন attack-centric domain-এ attack name অনুযায়ী folder, protocol-centric domain-এ protocol/topic অনুযায়ী folder, আর analysis-centric domain-এ analysis technique বা workflow অনুযায়ী folder হতে পারে।
+যে কোনো category/domain-এ যদি একাধিক attack শেখানো হয়, সেখানে **প্রতিটি attack-এর জন্য আলাদা chapter folder** তৈরি করতে হবে। Folder-এর নাম হবে attack-এর পরিচিত নাম অনুযায়ী; এক folder-এ একাধিক আলাদা attack গুঁজে দেওয়া যাবে না।
 
-একটি domain-এর README হবে navigation map; chapter-এর README হবে chapter entry point; বিস্তারিত explanation থাকবে প্রয়োজন অনুযায়ী আলাদা document-এ। ছোট README-তে বড় topic গুঁজে দেওয়া যাবে না।
+উদাহরণ:
+
+```text
+<domain>/
+├── README.md
+└── attacks/
+    ├── <attack-name-1>/
+    │   └── README.md
+    ├── <attack-name-2>/
+    │   └── README.md
+    └── <attack-name-3>/
+        └── README.md
+```
+
+এটি শুধু Low-Level Security-এর নিয়ম নয়। Web Security, Network Security বা অন্য যে domain-এ attack-ভিত্তিক learning content থাকবে, সেখানেও একই নিয়ম প্রযোজ্য। তবে যে domain মূলত analysis workflow, defensive capability বা অন্য non-attack taxonomy দিয়ে organize হয়, সেখানে অপ্রাসঙ্গিকভাবে `attacks/` folder তৈরি করতে হবে না।
+
+#### প্রতিটি Attack Folder-এর Learning Sequence
+
+প্রতিটি attack folder-এ learner-কে প্রথমে নিরাপদ lab-এ attack-টি দেখাতে হবে। এরপর নিচের learning sequence অনুসরণ করতে হবে:
+
+1. **Attack Demonstration:** isolated ও authorized lab-এ attack execute করে দেখানো। কী target, কী setup/tool লাগবে, কী steps অনুসরণ করতে হবে এবং expected result কী, তা দিতে হবে। শুরু করার জন্য একান্ত প্রয়োজনীয় minimum prerequisite এখানে সংক্ষেপে থাকবে।
+2. **Use Cases & Real-World Context:** attack বা vulnerability কোন পরিস্থিতিতে দেখা দিতে পারে, বাস্তব system-এ কীভাবে প্রাসঙ্গিক হয় এবং legitimate testing/assessment-এ কেন এটি জানা দরকার, তা ব্যাখ্যা করা।
+3. **Impact:** vulnerability exploit হলে confidentiality, integrity, availability, privacy, safety বা business operation-এর ওপর কী প্রভাব পড়তে পারে, তা threat context-সহ বোঝানো।
+4. **Technical Explanation & Internals:** attack কেন এবং কীভাবে কাজ করে, কোন coding/design flaw বা system behavior এর সুযোগ তৈরি করে, execution flow কী এবং সংশ্লিষ্ট technical internals কী, তা গভীরভাবে ব্যাখ্যা করা। প্রয়োজনীয় technical background এই chapter-এ ব্যাখ্যা করতে হবে; shared foundation থাকলে cross-link করা যাবে।
+5. **Protection, Detection & Fix Verification:** attack প্রতিরোধের design/implementation, detection strategy, mitigation/remediation এবং fix কার্যকর হয়েছে কীভাবে verify করতে হবে, তা শেখানো।
+6. **Labs & Challenges:** guided practice, investigation এবং remediation challenge দিতে হবে। প্রতিটি lab-এ scope, setup, expected observation, cleanup ও safety boundary স্পষ্ট থাকতে হবে।
+
+এই sequence-এ attack demonstration আগে থাকবে, যাতে learner প্রথমে ফলাফল দেখে পরের technical explanation-এর সঙ্গে সেটি মিলিয়ে বুঝতে পারে। তবে safe ও meaningful demonstration-এর জন্য অপরিহার্য prerequisite আগে শেখাতে হবে।
+
+#### Attack Roadmap ও Prerequisite Management
+
+- একটি category/domain-এর attack-গুলো সম্ভব হলে **সহজ থেকে কঠিন** learning progression অনুযায়ী সাজাতে হবে।
+- Difficulty নির্ধারণে প্রয়োজনীয় concept, technical dependency, lab complexity এবং exploitation context বিবেচনা করতে হবে।
+- Roadmap-এর order হবে learning guidance; এটি কঠোর prerequisite chain নয়। আগের সব attack শেষ না করেও learner প্রকৃত prerequisite পূরণ করে পরের attack শিখতে পারবে।
+- প্রতিটি attack chapter-এ স্পষ্টভাবে উল্লেখ করতে হবে:
+  - **Must know before the lab:** attack demonstration শুরু করার জন্য অপরিহার্য minimum knowledge।
+  - **Learn in this chapter:** attack observe করার পর যে technical concepts ও internals শেখানো হবে।
+  - **Related foundations:** প্রয়োজনীয় shared foundation-এর link।
+  - **Next-step connection:** এই attack-এর ধারণা পরবর্তী কোন attack বুঝতে সাহায্য করবে।
+- Attack roadmap এমনভাবে সাজাতে হবে যেন prerequisite dependency দৃশ্যমান থাকে এবং learner বুঝতে পারে কোন জ্ঞান আগে দরকার, কোনটি chapter-এর মধ্যেই শেখানো হবে।
+- একই foundation একাধিক attack-এ প্রয়োজন হলে shared foundation হিসেবে রাখা যাবে; তবে chapter-এর নিজস্ব context বোঝার জন্য অপরিহার্য ব্যাখ্যা শুধু বাইরের link-এ ছেড়ে দেওয়া যাবে।
+
+যে domain attack-based নয়, সেটি নিজের বিষয়বস্তুর স্বাভাবিক taxonomy অনুযায়ী organize হবে। একটি domain-এর README হবে navigation map; chapter-এর README হবে chapter entry point; বিস্তারিত explanation থাকবে প্রয়োজন অনুযায়ী আলাদা document-এ। ছোট README-তে বড় topic গুঁজে দেওয়া যাবে না।
 
 ### 5. Safety & Reproducibility
 
