@@ -6,10 +6,10 @@
 
 এই section-এর নিয়ম repository-র **সব category, chapter ও learning unit-এর জন্য প্রযোজ্য**। কোনো একটি category-এর নিজস্ব folder বা teaching sequence এই global standard-কে replace করবে না; বরং প্রয়োজন অনুযায়ী এর সঙ্গে মানিয়ে চলবে।
 
-### 1. Repository → category → Chapter → Lab
+### 1. Repository → Category → Chapter → Lab
 
 - **Repository:** Offensive Security Knowledge Hub-এর overall map, learning philosophy, safety policy এবং সব category-এর roadmap।
-- **category:** একটি নির্দিষ্ট security discipline-এর স্বয়ংসম্পূর্ণ learning space। প্রতিটি category-এর README হবে index/map, যেখানে scope, prerequisites, roadmap এবং chapter links থাকবে।
+- **Category:** একটি নির্দিষ্ট security discipline-এর স্বয়ংসম্পূর্ণ learning space। প্রতিটি category-এর README হবে index/map, যেখানে scope, prerequisites, roadmap এবং chapter links থাকবে।
 - **Chapter:** একটি নির্দিষ্ট concept, vulnerability, attack technique, analysis method বা defensive capability শেখানোর পূর্ণাঙ্গ learning unit। Chapter folder/file-এর নাম হবে topic-এর পরিচিত নাম অনুযায়ী।
 - **Lab / Challenge:** chapter-এর শেখা বিষয় নিরাপদ ও অনুমোদিত environment-এ প্রয়োগ, observe, investigate এবং validate করার অনুশীলন।
 
@@ -40,7 +40,7 @@
 
 ### 4. Attack-based Category ও Folder Organization
 
-যে কোনো category/category-এ যদি একাধিক attack শেখানো হয়, সেখানে **প্রতিটি attack-এর জন্য আলাদা chapter folder** তৈরি করতে হবে। Folder-এর নাম হবে attack-এর পরিচিত নাম অনুযায়ী; এক folder-এ একাধিক আলাদা attack গুঁজে দেওয়া যাবে না।
+যে কোনো category-এ যদি একাধিক attack শেখানো হয়, সেখানে **প্রতিটি attack-এর জন্য আলাদা chapter folder** তৈরি করতে হবে। Folder-এর নাম হবে attack-এর পরিচিত নাম অনুযায়ী; এক folder-এ একাধিক আলাদা attack গুঁজে দেওয়া যাবে না।
 
 উদাহরণ:
 
@@ -73,7 +73,7 @@
 
 #### Attack Roadmap ও Prerequisite Management
 
-- একটি category/category-এর attack-গুলো সম্ভব হলে **সহজ থেকে কঠিন** learning progression অনুযায়ী সাজাতে হবে।
+- একটি category-এর attack-গুলো সম্ভব হলে **সহজ থেকে কঠিন** learning progression অনুযায়ী সাজাতে হবে।
 - Difficulty নির্ধারণে প্রয়োজনীয় concept, technical dependency, lab complexity এবং exploitation context বিবেচনা করতে হবে।
 - Roadmap-এর order হবে learning guidance; এটি কঠোর prerequisite chain নয়। আগের সব attack শেষ না করেও learner প্রকৃত prerequisite পূরণ করে পরের attack শিখতে পারবে।
 - প্রতিটি attack chapter-এ স্পষ্টভাবে উল্লেখ করতে হবে:
