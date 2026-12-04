@@ -6,7 +6,7 @@
 
 ## 1. Repository Context
 
-এই repository একটি বাংলা Security Knowledge ও Hands-on Lab Hub। এখানে একাধিক security domain থাকবে। প্রতিটি domain-এর ভেতরে prerequisite, foundational knowledge, internals, techniques, detailed explanations, visualization, code, hands-on labs, debugging, detection এবং defense-সংক্রান্ত content রাখা হবে।
+এই repository একটি বাংলা Security Knowledge ও Hands-on Lab Hub। এখানে একাধিক security domain থাকবে। প্রতিটি domain-এর ভেতরে prerequisite, foundational knowledge, internals, techniques, detailed explanations, visualization, code, hands-on labs, debugging, detection এবং defense-সংক্রান্ত content রাখা হবে। Repository-র default learning philosophy হলো **Attack First, Understand Deeply, Defend Effectively**: প্রথমে নিরাপদ lab-এ attack scenario execute ও observe করা, তারপর তার পেছনের technical background/internals শেখা, সবশেষে detection ও defense অনুশীলন করা।
 
 এটি ছোট ছোট disconnected README-এর সংগ্রহ নয়। প্রতিটি domain হবে একটি coherent learning space, যেখানে প্রয়োজনীয় prerequisite ও lab সংশ্লিষ্ট domain-এর মধ্যেই পাওয়া যাবে।
 
@@ -24,6 +24,10 @@ Repository-র পূর্ণ উদ্দেশ্য, domain list এবং r
 - পাঠক যেন ব্যাখ্যা বুঝতে প্রয়োজনীয় গুরুত্বপূর্ণ তথ্যের জন্য আলাদা করে Google করতে বাধ্য না হন।
 - যেখানে visualization বোঝাপড়া বাড়ায়, সেখানে Mermaid diagram ব্যবহার করতে হবে।
 - Hands-on lab সংশ্লিষ্ট concept বোঝাতে বাস্তব practice-এর সুযোগ দেবে।
+- Learning flow হবে Attack → Observation → Understanding → Defense। Attack করার জন্য একান্ত প্রয়োজনীয় minimum prerequisite আগে দেওয়া যাবে; কিন্তু অপ্রয়োজনীয় দীর্ঘ theory দিয়ে hands-on অংশ পিছিয়ে দেওয়া যাবে না।
+- Attack-এর ফলাফল observe করার পর কেন/কীভাবে কাজ করেছে তা বোঝাতে প্রয়োজনীয় programming, OS, memory, CPU, network, protocol বা application background গভীরভাবে ব্যাখ্যা করতে হবে।
+- Attack technique কেবল নিজের system, purpose-built vulnerable target, isolated VM/container/network অথবা স্পষ্ট অনুমতিপ্রাপ্ত environment-এ practice করানো যাবে।
+- প্রতিটি lab-এ scope, prerequisites, setup, expected observations, cleanup এবং detection/defense-এর পথ স্পষ্ট থাকতে হবে।
 - প্রতিটি chapter/topic শেষ হলে beginner-এর দৃষ্টিকোণ থেকে পুরো content আবার পড়ে clarity ও completeness যাচাই করতে হবে।
 
 এগুলো এখন পর্যন্ত নিশ্চিত baseline। এগুলোকে owner-এর পরবর্তী নির্দেশনা দিয়ে আরও নির্দিষ্ট করা হবে।
@@ -39,7 +43,9 @@ Repository-র পূর্ণ উদ্দেশ্য, domain list এবং r
 5. প্রতিটি issue-র জন্য নির্দিষ্ট file/section, সমস্যার বর্ণনা, কেন এটি সমস্যা এবং প্রস্তাবিত fix লিখুন।
 6. অনুমোদিত scope-এর মধ্যে issue fix করুন।
 7. পরিবর্তনের পর সংশ্লিষ্ট document শুরু থেকে শেষ পর্যন্ত আবার পড়ুন। Diagram, code, command এবং lab instruction থাকলে সেগুলোও যাচাই করুন।
-8. কী কী review করেছেন, কী issue পেয়েছেন, কী fix করেছেন এবং কী বাকি আছে তা সংক্ষেপে report করুন।
+8. Attack-first flow আছে কি না দেখুন: learner কি minimum prerequisite-এর পর দ্রুত একটি safe hands-on scenario execute করতে পারে? ফলাফল observe করার সুযোগ আছে? এরপর সংশ্লিষ্ট internals যথেষ্ট গভীরভাবে ব্যাখ্যা করা হয়েছে? শেষে detection, defense ও challenge আছে?
+9. Lab নিরাপদ ও reproducible কি না যাচাই করুন: target isolated/authorized কি না, scope ও cleanup দেওয়া আছে কি না, এবং destructive বা third-party impact-এর ঝুঁকি তৈরি হচ্ছে কি না।
+10. কী কী review করেছেন, কী issue পেয়েছেন, কী fix করেছেন এবং কী বাকি আছে তা সংক্ষেপে report করুন।
 
 ## 4. Review Criteria: Pending Owner Input
 
