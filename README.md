@@ -4,7 +4,7 @@
 
 এই repository-র লক্ষ্য offensive security-কে বিচ্ছিন্ন attack command বা tool-এর তালিকা হিসেবে নয়, বরং একটি পূর্ণাঙ্গ knowledge discipline হিসেবে শেখানো। এখানে computer ও system foundations, vulnerability mechanics, attack techniques, hands-on exploitation, investigation, detection এবং defense একসঙ্গে শেখানো হবে, সবসময় নিরাপদ ও অনুমোদিত lab-এর মধ্যে।
 
-এখানে প্রতিটি domain হবে একটি স্বয়ংসম্পূর্ণ learning space। প্রতিটি domain-এর chapter-গুলো repository-wide content standard অনুসরণ করবে, তবে domain-এর নিজস্ব বিষয় ও taxonomy অনুযায়ী organize হবে। প্রয়োজনীয় prerequisite, theory, code, visualization এবং lab সংশ্লিষ্ট learning space-এই পাওয়া যাবে।
+এখানে প্রতিটি category হবে একটি স্বয়ংসম্পূর্ণ learning space। প্রতিটি category-এর chapter-গুলো repository-wide content standard অনুসরণ করবে, তবে category-এর নিজস্ব বিষয় ও taxonomy অনুযায়ী organize হবে। প্রয়োজনীয় prerequisite, theory, code, visualization এবং lab সংশ্লিষ্ট learning space-এই পাওয়া যাবে।
 
 > **শেখার নীতি: Attack First, Understand Deeply, Defend Effectively.** প্রথমে একটি বাস্তবসম্মত attack scenario নিরাপদ lab-এ execute করে ফলাফল দেখা হবে। তারপর কৌতূহল থেকে attack-এর mechanics, প্রয়োজনীয় technical background ও internals শেখা হবে। সবশেষে detection, mitigation এবং defense অনুশীলন করা হবে।
 
@@ -32,14 +32,14 @@
 
 ## Chapter Organization
 
-সব domain ও chapter-এর জন্য প্রযোজ্য content organization standard আলাদা guide-এ রাখা হয়েছে: [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md)। প্রতিটি domain তার নিজস্ব taxonomy ও learning sequence অনুসরণ করতে পারবে, তবে shared content expectations বজায় রাখতে হবে।
-## Security Domains
+সব category ও chapter-এর জন্য প্রযোজ্য content organization standard আলাদা guide-এ রাখা হয়েছে: [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md)। প্রতিটি category তার নিজস্ব taxonomy ও learning sequence অনুসরণ করতে পারবে, তবে shared content expectations বজায় রাখতে হবে।
+## Security categories
 
-নিচে repository-তে অন্তর্ভুক্ত করার জন্য নির্ধারিত domain-গুলো এবং প্রতিটির প্রস্তাবিত learning roadmap দেওয়া হলো। Roadmap-গুলো বিষয়গুলোর dependency মাথায় রেখে সাজানো; এগুলো কোনো নির্দিষ্ট সময়সীমা বা completion claim নয়।
+নিচে repository-তে অন্তর্ভুক্ত করার জন্য নির্ধারিত category-গুলো এবং প্রতিটির প্রস্তাবিত learning roadmap দেওয়া হলো। Roadmap-গুলো বিষয়গুলোর dependency মাথায় রেখে সাজানো; এগুলো কোনো নির্দিষ্ট সময়সীমা বা completion claim নয়।
 
 ### 1. Foundations of Computer & Security
 
-Security-র অন্যান্য domain বুঝতে যে shared foundation দরকার।
+Security-র অন্যান্য category বুঝতে যে shared foundation দরকার।
 
 **Roadmap**
 
@@ -55,7 +55,7 @@ Security-র অন্যান্য domain বুঝতে যে shared found
 
 ### 2. Low-Level Security & Exploitation
 
-এই domain-এ প্রতিটি attack-এর জন্য আলাদা folder থাকবে এবং folder-এর নাম হবে attack-এর পরিচিত নাম অনুযায়ী। প্রতিটি attack folder-এর learning sequence, lab expectation, defense এবং prerequisite management repository-wide [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md) অনুসরণ করবে।
+এই category-এ প্রতিটি attack-এর জন্য আলাদা folder থাকবে এবং folder-এর নাম হবে attack-এর পরিচিত নাম অনুযায়ী। প্রতিটি attack folder-এর learning sequence, lab expectation, defense এবং prerequisite management repository-wide [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md) অনুসরণ করবে।
 
 **Roadmap**
 
@@ -118,9 +118,9 @@ Operating system-এর security boundary, privilege model এবং isolation �
 8. OS misconfiguration ও local security assessment
 9. Hardening, auditing এবং verification labs
 
-### 4. Network Security
+### 4. Networking
 
-Network traffic কীভাবে তৈরি, route, filter ও inspect হয় এবং network protocol-এ কী ধরনের security weakness দেখা যায়।
+Networking fundamentals থেকে শুরু করে network protocols, traffic analysis, network security এবং সংশ্লিষ্ট attack ও defense শেখা।
 
 **Roadmap**
 
@@ -248,7 +248,7 @@ Container isolation থেকে শুরু করে Kubernetes control plane
 9. Runtime detection, audit এবং cluster hardening
 10. Isolated Kubernetes security labs
 
-### 12. Wireless & Radio Network Security
+### 12. Wireless & Radio Networking
 
 Wireless communication-এর basic mechanics এবং সংশ্লিষ্ট security model।
 
@@ -313,9 +313,9 @@ Security-কে development lifecycle ও system architecture-এর অংশ �
 
 ---
 
-## Cross-domain Learning Path
+## Cross-category Learning Path
 
-সব domain-এর জন্য একটিমাত্র বাধ্যতামূলক linear sequence নেই। তবে নতুন শিক্ষার্থীর জন্য নিচের order একটি কার্যকর starting point:
+সব category-এর জন্য একটিমাত্র বাধ্যতামূলক linear sequence নেই। তবে নতুন শিক্ষার্থীর জন্য নিচের order একটি কার্যকর starting point:
 
 ```mermaid
 flowchart TD
@@ -323,7 +323,7 @@ flowchart TD
     A --> C["Networking Fundamentals"]
     B --> D["Low-Level Security"]
     B --> E["Operating System Security"]
-    C --> F["Network Security"]
+    C --> F["Networking"]
     C --> G["Web & API Security"]
     G --> H["Identity & Application Security"]
     D --> I["Reverse Engineering"]
@@ -344,7 +344,7 @@ flowchart TD
 ### কোন পথে এগোবে?
 
 - **Low-level ও exploit internals:** Foundations → Low-Level Security → OS Security → Reverse Engineering
-- **Network ও infrastructure:** Foundations → Network Security → Cloud Security → Container/Kubernetes Security
+- **Network ও infrastructure:** Foundations → Networking → Cloud Security → Container/Kubernetes Security
 - **Application security:** Foundations → Web & API Security → Identity & Application Security → Security Engineering
 - **Malware ও binary analysis:** Foundations → OS Fundamentals → Reverse Engineering → Malware Analysis → Detection & Forensics
 - **Blue-team ও investigation:** Foundations → Network/OS Fundamentals → Detection & Forensics → Incident Response
@@ -377,7 +377,7 @@ Content authoring ও review-এর জন্য agent-দের নির্দ
 
 ## Repository Structure (Target)
 
-প্রতিটি domain-এ একাধিক বিস্তারিত topic document থাকবে। নিচেরটি target structure; সব folder ও document একসঙ্গে তৈরি করা হচ্ছে না।
+প্রতিটি category-এ একাধিক বিস্তারিত topic document থাকবে। নিচেরটি target structure; সব folder ও document একসঙ্গে তৈরি করা হচ্ছে না।
 
 ```text
 .
@@ -421,19 +421,19 @@ Content authoring ও review-এর জন্য agent-দের নির্দ
 └── security-engineering/
 ```
 
-প্রতিটি domain-এর নিজস্ব README থাকবে navigation ও roadmap-এর জন্য। বিস্তারিত শেখার উপকরণ থাকবে topic অনুযায়ী আলাদা document-এ; hands-on exercise থাকবে সংশ্লিষ্ট lab folder-এ।
+প্রতিটি category-এর নিজস্ব README থাকবে navigation ও roadmap-এর জন্য। বিস্তারিত শেখার উপকরণ থাকবে topic অনুযায়ী আলাদা document-এ; hands-on exercise থাকবে সংশ্লিষ্ট lab folder-এ।
 
 ---
 
 ## কীভাবে এই Hub তৈরি হবে
 
-1. সব domain ও cross-domain roadmap-এর কাঠামো স্থির রাখা।
-2. একটি domain বেছে নিয়ে তার prerequisite map ও detailed content plan তৈরি করা।
+1. সব category ও cross-category roadmap-এর কাঠামো স্থির রাখা।
+2. একটি category বেছে নিয়ে তার prerequisite map ও detailed content plan তৈরি করা।
 3. Topic ধরে ধরে পূর্ণাঙ্গ content, visualization, code এবং lab যোগ করা।
 4. Beginner perspective থেকে content review করা।
-5. Review-এ পাওয়া issue ঠিক করে domain সম্পূর্ণ করা।
-6. পরবর্তী domain-এ যাওয়া এবং প্রয়োজন হলে আগের domain-এর cross-reference উন্নত করা।
+5. Review-এ পাওয়া issue ঠিক করে category সম্পূর্ণ করা।
+6. পরবর্তী category-এ যাওয়া এবং প্রয়োজন হলে আগের category-এর cross-reference উন্নত করা।
 
-**প্রথম গভীরভাবে তৈরি করার domain: Low-Level Security & Exploitation.**
+**প্রথম গভীরভাবে তৈরি করার category: Low-Level Security & Exploitation.**
 
-কারণ এই domain-এ C, memory, CPU, assembly, operating system এবং debugging-এর মতো foundational বিষয় একসঙ্গে শেখা যায়। এগুলোর জ্ঞান পরবর্তী সময়ে reverse engineering, malware analysis এবং operating-system security শেখার ক্ষেত্রেও কাজে লাগবে।
+কারণ এই category-এ C, memory, CPU, assembly, operating system এবং debugging-এর মতো foundational বিষয় একসঙ্গে শেখা যায়। এগুলোর জ্ঞান পরবর্তী সময়ে reverse engineering, malware analysis এবং operating-system security শেখার ক্ষেত্রেও কাজে লাগবে।
