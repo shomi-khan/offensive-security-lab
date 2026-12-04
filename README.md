@@ -6,9 +6,29 @@
 
 এখানে প্রতিটি domain হবে একটি স্বয়ংসম্পূর্ণ learning space। একটি low-level attack বুঝতে গিয়ে যেন আলাদা করে C, memory layout, CPU, assembly, Linux process বা debugging-এর প্রয়োজনীয় ব্যাখ্যা খুঁজতে না হয়, সেইভাবে সংশ্লিষ্ট domain-এর ভেতরেই prerequisite, theory, code, visualization এবং lab সাজানো হবে।
 
-> **শেখার নীতি:** আগে ভিতরের mechanics বোঝা, তারপর technique বোঝা, এরপর isolated ও authorized lab-এ পরীক্ষা করা, সবশেষে detection এবং defense শেখা।
+> **শেখার নীতি: Attack First, Understand Deeply, Defend Effectively.** প্রথমে একটি বাস্তবসম্মত attack scenario নিরাপদ lab-এ execute করে ফলাফল দেখা হবে। তারপর কৌতূহল থেকে attack-এর mechanics, প্রয়োজনীয় technical background ও internals শেখা হবে। সবশেষে detection, mitigation এবং defense অনুশীলন করা হবে।
 
 ---
+
+
+## Learning Philosophy: Attack First, Understand Deeply, Defend Effectively
+
+এই repository-তে শেখার default order হবে **Attack → Observation → Understanding → Defense**। শুরুতেই দীর্ঘ theoretical chapter পড়তে হবে না। প্রথমে ছোট একটি বাস্তবসম্মত scenario-তে attack execute করে ফলাফল দেখা হবে; এরপর সেই ফলাফলের পেছনের mechanism ও theory গভীরভাবে শেখা হবে।
+
+প্রতিটি topic বা learning unit-এ যথাসম্ভব এই flow অনুসরণ করা হবে:
+
+1. **Attack Scenario:** কী পরীক্ষা করা হবে, target কী এবং lab-এর scope কী, তা বোঝানো।
+2. **Minimum Prerequisites:** attack শুরু করতে একান্ত প্রয়োজনীয় command, setup বা ধারণা সংক্ষেপে দেওয়া। প্রয়োজনীয় background-এর অভাবে যেন learner শুরুতেই আটকে না যায়।
+3. **Hands-on Attack:** intentionally vulnerable program, benign sample বা isolated lab target-এ attack execute করা।
+4. **Observe & Investigate:** output, crash, state change, logs, packets বা debugger-এর observation নথিবদ্ধ করা।
+5. **Understand the Internals:** attack কেন এবং কীভাবে কাজ করেছে, তার পেছনের programming, OS, memory, CPU, protocol বা application mechanics শেখা।
+6. **Explore the Technique:** attack-এর সীমা, variant, prerequisites এবং exploitability বোঝা; প্রয়োজন অনুযায়ী controlled lab-এ আরও পরীক্ষা করা।
+7. **Detection & Defense:** attack শনাক্ত করা, root cause ঠিক করা, mitigation প্রয়োগ এবং fix verify করা।
+8. **Challenge:** সামান্য পরিবর্তিত scenario-তে স্বাধীনভাবে analysis ও defense প্রয়োগ করা।
+
+**গুরুত্বপূর্ণ:** Attack-first মানে background বাদ দেওয়া নয়। Attack শুরু করার জন্য যতটুকু prerequisite অপরিহার্য, সেটুকু আগে দেওয়া হবে; গভীর background attack-এর ফলাফল দেখার পর শেখানো হবে। কোনো topic-এর dependency যদি attack execute করতে বাধা দেয়, প্রয়োজনীয় foundation আগে শেখানো হবে।
+
+সব lab কেবল নিজের system, purpose-built vulnerable target, isolated VM/container/network অথবা স্পষ্ট অনুমতিপ্রাপ্ত environment-এ চালানো হবে। বাস্তব third-party target-এ অননুমোদিত পরীক্ষা এই learning path-এর অংশ নয়।
 
 ## Repository কীভাবে সাজানো হবে
 
@@ -51,22 +71,60 @@ Security-র অন্যান্য domain বুঝতে যে shared found
 
 ### 2. Low-Level Security & Exploitation
 
-Program কীভাবে memory ব্যবহার করে এবং implementation-level weakness কীভাবে তৈরি হয়, তা বোঝার domain। এই domain-এ low-level attack-এর প্রয়োজনীয় prerequisite ও lab একই জায়গায় থাকবে।
+Program কীভাবে memory ব্যবহার করে, implementation-level weakness কীভাবে তৈরি হয় এবং সেগুলো কীভাবে নিরাপদে পরীক্ষা করা যায়, তা শেখার domain। এই domain-এর learning order হবে attack-first: শুরুতেই একটি ছোট, intentionally vulnerable local program নিয়ে hands-on experiment; তারপর সেই experiment বুঝতে প্রয়োজনীয় C, memory, CPU, OS ও debugging internals শেখা।
 
 **Roadmap**
 
-1. C programming for systems: pointers, arrays, structs, strings, function calls
-2. Data representation, endianness, alignment এবং integer behavior
-3. Process memory layout: text, data, BSS, heap, stack
-4. CPU registers, calling conventions এবং assembly fundamentals
-5. Linux process internals, system calls এবং executable formats
-6. GDB, disassembly, core dump এবং debugging workflow
-7. Memory safety ও memory corruption-এর শ্রেণিবিভাগ
-8. Stack/heap buffer overflow এবং controlled local demonstrations
-9. Integer overflow, use-after-free, double-free ও out-of-bounds access
-10. Exploitability analysis এবং mitigation concepts
-11. ASLR, NX/DEP, stack canaries, PIE, RELRO ও control-flow protections
-12. Safe exploit-development labs এবং vulnerability remediation
+**Stage 0: Lab প্রস্তুতি ও ন্যূনতম prerequisite**
+
+1. Isolated Linux VM/container, compiler, GDB ও প্রয়োজনীয় tooling setup
+2. Lab safety, scope, snapshot/restore এবং cleanup workflow
+3. Attack lab শুরু করার জন্য ন্যূনতম C syntax, compile/run ও command-line usage
+
+**Stage 1: প্রথম Attack — Memory Corruption**
+
+4. Purpose-built vulnerable C program-এ একটি controlled stack buffer overflow ঘটানো
+5. Input পরিবর্তন করে program crash/abnormal behavior observe করা; expected বনাম actual behavior নথিবদ্ধ করা
+6. GDB দিয়ে crash point, stack state ও register state পর্যবেক্ষণ করা
+
+**Stage 2: Attack-এর পেছনের Background**
+
+7. Process memory layout: text, data, BSS, heap ও stack
+8. Stack frame, function call/return এবং local variable-এর অবস্থান
+9. C pointers, arrays, strings, structs ও unsafe memory operations
+10. Data representation, endianness, alignment এবং integer behavior
+11. CPU registers, calling conventions ও প্রয়োজনীয় assembly fundamentals
+12. Linux process internals, system calls এবং executable formats
+
+**Stage 3: Exploitation Mechanics**
+
+13. Buffer overflow-এর root cause ও memory corruption-এর বিভিন্ন ধরন
+14. Controlled local lab-এ instruction/control-flow impact বোঝা
+15. Disassembly, GDB, core dump ও debugging workflow গভীরভাবে ব্যবহার
+16. Exploitability analysis: crash, primitive, constraints ও impact-এর পার্থক্য
+
+**Stage 4: আরও Memory-Safety Attack**
+
+17. Out-of-bounds read/write: lab-এ reproduce, observe ও analyze
+18. Integer overflow/underflow: vulnerable calculation ও resulting memory-safety impact
+19. Use-after-free ও double-free: controlled heap lab এবং allocator behavior পর্যবেক্ষণ
+20. Format-string vulnerability: purpose-built local example-এ input interpretation পরীক্ষা
+
+**Stage 5: Mitigation ও Defense**
+
+21. ASLR, NX/DEP, stack canaries, PIE, RELRO ও control-flow protections
+22. প্রতিটি mitigation কী রক্ষা করে, কী রক্ষা করে না এবং কীভাবে verify করতে হয়
+23. Secure C coding, bounds checking, safer APIs, compiler hardening ও testing
+24. Vulnerability patch করা, regression test লেখা এবং fix-এর কার্যকারিতা যাচাই
+
+**Stage 6: Integrated Labs & Challenges**
+
+25. একাধিক memory-safety weakness-সহ একটি purpose-built binary investigate করা
+26. Debugger evidence থেকে root cause report তৈরি করা
+27. Vulnerability fix করে mitigation ও regression test validate করা
+28. নতুন controlled scenario-তে attack, analysis ও defense নিজে সম্পন্ন করা
+
+প্রতিটি stage-এর বিস্তারিত topic-এ প্রথমে attack করার জন্য প্রয়োজনীয় ন্যূনতম নির্দেশনা থাকবে; এরপর observation-কে কেন্দ্র করে internals ও theory ব্যাখ্যা করা হবে। Lab-গুলোতে কোনো real third-party target বা ক্ষতিকর payload ব্যবহার করা হবে না।
 
 ### 3. Operating System Security
 
