@@ -17,6 +17,7 @@ Repository-র পূর্ণ উদ্দেশ্য, domain list এবং r
 এ পর্যন্ত repository owner যে প্রত্যাশাগুলো স্পষ্টভাবে জানিয়েছেন, review করার সময় শুধু সেগুলোকে নিশ্চিত baseline হিসেবে ধরতে হবে:
 
 - Content বাংলায় হবে; প্রয়োজনীয় technical terms English-এ রাখা যাবে।
+- Repository-টি একটি **Offensive Security Knowledge Hub**; content organization-এর global standard সব domain, chapter ও learning unit-এর জন্য প্রযোজ্য। Domain-এর নিজস্ব taxonomy আলাদা হতে পারে, কিন্তু chapter-এ overview/learning goals, prerequisites, context, core explanation/internals, hands-on practice, observation/investigation, detection/defense, relevant labs/challenges এবং references প্রয়োজন অনুযায়ী থাকতে হবে।
 - লেখা হবে সহজ, সাবলীল ও beginner-friendly।
 - Sentence structure ও word choice যত্নসহকারে তৈরি করতে হবে।
 - কোনো topic superficial বা শুধু নামমাত্র ব্যাখ্যা করে শেষ করা যাবে না।
