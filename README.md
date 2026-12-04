@@ -84,15 +84,33 @@ Attack folder-এর ভেতরের standard learning sequence:
 
 **Roadmap**
 
-**A. Attack Labs (প্রথমে হাতে-কলমে)**
+**A. Attack Roadmap (সহজ থেকে কঠিন)**
 
-1. Stack Buffer Overflow
-2. Heap Buffer Overflow
-3. Out-of-Bounds Read/Write
-4. Integer Overflow/Underflow
-5. Use-After-Free
-6. Double-Free
-7. Format-String Vulnerability
+Attack-গুলো এমনভাবে সাজানো হবে, যেন learner ধাপে ধাপে আগের topic-এর ধারণা কাজে লাগিয়ে পরের topic-এ যেতে পারে। এই order একটি **learning progression**, সব পরিস্থিতিতে প্রযোজ্য absolute difficulty ranking নয়। কোনো attack-এর variant, exploitation goal এবং mitigation অনুযায়ী কঠিনতা বদলাতে পারে।
+
+**Level 1: Beginner**
+
+1. **Stack Buffer Overflow** — Stack-এ buffer boundary অতিক্রম করলে কী ঘটে, তা দিয়ে memory corruption-এর প্রাথমিক ধারণা তৈরি।
+2. **Out-of-Bounds Read/Write** — নির্ধারিত array বা buffer boundary-এর বাইরে read/write-এর ফলাফল বোঝা।
+3. **Integer Overflow/Underflow** — integer arithmetic wraparound কীভাবে size calculation, allocation বা bounds-checking-এ vulnerability তৈরি করতে পারে।
+
+**Level 2: Intermediate**
+
+4. **Format-String Vulnerability** — C-এর formatted I/O ও variadic function ব্যবহারের ভুল থেকে কীভাবে unintended memory access ঘটতে পারে।
+5. **Heap Buffer Overflow** — Heap allocation, adjacent memory এবং allocator behavior-এর সঙ্গে memory corruption বোঝা।
+
+**Level 3: Advanced**
+
+6. **Double-Free** — Heap memory lifecycle ও allocator state-এর ভুল ব্যবস্থাপনার প্রভাব বোঝা।
+7. **Use-After-Free** — Object lifetime, dangling pointer এবং freed memory পুনর্ব্যবহারের জটিলতা বিশ্লেষণ।
+
+**Prerequisite management:** এই sequence-কে কঠোর prerequisite chain হিসেবে ধরা হবে না। প্রতিটি attack folder-এ আলাদা করে থাকবে:
+- **Must know before the lab:** attack শুরু ও safely execute করার জন্য অপরিহার্য minimum prerequisite।
+- **Learn in this chapter:** attack observe করার পর যে নতুন ধারণা ও internals শেখানো হবে।
+- **Shared foundation links:** একাধিক attack-এ কাজে লাগে এমন foundation-এর link।
+- **Next-step connection:** এই attack-এর কোন ধারণা পরের attack বুঝতে সাহায্য করবে।
+
+কোনো পরের attack-এর জন্য আগের সব attack শেষ করা বাধ্যতামূলক হবে না। বরং prerequisite dependency স্পষ্টভাবে দেখানো হবে, যাতে learner প্রয়োজন অনুযায়ী নির্দিষ্ট attack chapter-এ যেতে পারে।
 
 প্রতিটি attack folder-এ attack guide ও lab থাকবে। Lab হবে purpose-built vulnerable program বা isolated environment-এ; বাস্তব third-party target-এ নয়।
 
