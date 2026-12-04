@@ -81,11 +81,21 @@
 ├── README.md
 └── attacks/
     ├── <attack-name-1>/
-    │   └── README.md
+    │   ├── README.md
+    │   ├── prerequisites/
+    │   │   ├── <prerequisite-1>.md
+    │   │   └── <prerequisite-2>.md
+    │   └── labs/
     ├── <attack-name-2>/
-    │   └── README.md
+    │   ├── README.md
+    │   ├── prerequisites/
+    │   │   └── <prerequisite-1>.md
+    │   └── labs/
     └── <attack-name-3>/
-        └── README.md
+        ├── README.md
+        ├── prerequisites/
+        │   └── <prerequisite-1>.md
+        └── labs/
 ```
 
 এটি শুধু Low-Level Security-এর নিয়ম নয়। Web Security, Networking বা অন্য যে category-এ attack-ভিত্তিক learning content থাকবে, সেখানেও একই নিয়ম প্রযোজ্য। তবে যে category মূলত analysis workflow, defensive capability বা অন্য non-attack taxonomy দিয়ে organize হয়, সেখানে অপ্রাসঙ্গিকভাবে `attacks/` folder তৈরি করতে হবে না।
