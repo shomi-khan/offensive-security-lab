@@ -1,15 +1,15 @@
 # Chapter Organization Guide
 
-এই document-টি repository-র সব domain, chapter ও learning unit-এর জন্য authoritative content organization standard। এটি Human contributor এবং AI Agent উভয়ের জন্য প্রযোজ্য।
+এই document-টি repository-র সব category, chapter ও learning unit-এর জন্য authoritative content organization standard। এটি Human contributor এবং AI Agent উভয়ের জন্য প্রযোজ্য।
 
-এই guide একটি **content coverage standard**, fixed chapter template নয়। প্রতিটি chapter-এ একই section বা একই sequence বাধ্যতামূলক নয়। Topic-এর প্রকৃতি, learning goal এবং domain taxonomy অনুযায়ী structure নির্ধারণ করতে হবে। কোনো বিষয় প্রাসঙ্গিক না হলে সেটি জোর করে যোগ করার দরকার নেই; তবে topic বোঝার জন্য অপরিহার্য ব্যাখ্যা বাদ দেওয়া যাবে না।
+এই guide একটি **content coverage standard**, fixed chapter template নয়। প্রতিটি chapter-এ একই section বা একই sequence বাধ্যতামূলক নয়। Topic-এর প্রকৃতি, learning goal এবং category taxonomy অনুযায়ী structure নির্ধারণ করতে হবে। কোনো বিষয় প্রাসঙ্গিক না হলে সেটি জোর করে যোগ করার দরকার নেই; তবে topic বোঝার জন্য অপরিহার্য ব্যাখ্যা বাদ দেওয়া যাবে না।
 
-এই section-এর নিয়ম repository-র **সব domain, chapter ও learning unit-এর জন্য প্রযোজ্য**। কোনো একটি domain-এর নিজস্ব folder বা teaching sequence এই global standard-কে replace করবে না; বরং প্রয়োজন অনুযায়ী এর সঙ্গে মানিয়ে চলবে।
+এই section-এর নিয়ম repository-র **সব category, chapter ও learning unit-এর জন্য প্রযোজ্য**। কোনো একটি category-এর নিজস্ব folder বা teaching sequence এই global standard-কে replace করবে না; বরং প্রয়োজন অনুযায়ী এর সঙ্গে মানিয়ে চলবে।
 
-### 1. Repository → Domain → Chapter → Lab
+### 1. Repository → category → Chapter → Lab
 
-- **Repository:** Offensive Security Knowledge Hub-এর overall map, learning philosophy, safety policy এবং সব domain-এর roadmap।
-- **Domain:** একটি নির্দিষ্ট security discipline-এর স্বয়ংসম্পূর্ণ learning space। প্রতিটি domain-এর README হবে index/map, যেখানে scope, prerequisites, roadmap এবং chapter links থাকবে।
+- **Repository:** Offensive Security Knowledge Hub-এর overall map, learning philosophy, safety policy এবং সব category-এর roadmap।
+- **category:** একটি নির্দিষ্ট security discipline-এর স্বয়ংসম্পূর্ণ learning space। প্রতিটি category-এর README হবে index/map, যেখানে scope, prerequisites, roadmap এবং chapter links থাকবে।
 - **Chapter:** একটি নির্দিষ্ট concept, vulnerability, attack technique, analysis method বা defensive capability শেখানোর পূর্ণাঙ্গ learning unit। Chapter folder/file-এর নাম হবে topic-এর পরিচিত নাম অনুযায়ী।
 - **Lab / Challenge:** chapter-এর শেখা বিষয় নিরাপদ ও অনুমোদিত environment-এ প্রয়োগ, observe, investigate এবং validate করার অনুশীলন।
 
@@ -36,16 +36,16 @@
 - প্রতিটি chapter-এ **Must know first**, **Learn here**, এবং **Related foundations / next steps** আলাদা করে চিহ্নিত করতে হবে।
 - Roadmap-এর আগের সব chapter শেষ করাই পরের chapter-এর prerequisite, এমন rigid chain তৈরি করা যাবে না।
 - কোনো learner নির্দিষ্ট chapter শিখতে চাইলে তার প্রকৃত prerequisite পূরণ করেই সেখানে যেতে পারবে।
-- Shared concepts-এর জন্য domain-এর উপযুক্ত `foundations/` বা common learning section রাখা হবে; একই লেখা বারবার duplicate করা হবে না।
+- Shared concepts-এর জন্য category-এর উপযুক্ত `foundations/` বা common learning section রাখা হবে; একই লেখা বারবার duplicate করা হবে না।
 
 ### 4. Attack-based Category ও Folder Organization
 
-যে কোনো category/domain-এ যদি একাধিক attack শেখানো হয়, সেখানে **প্রতিটি attack-এর জন্য আলাদা chapter folder** তৈরি করতে হবে। Folder-এর নাম হবে attack-এর পরিচিত নাম অনুযায়ী; এক folder-এ একাধিক আলাদা attack গুঁজে দেওয়া যাবে না।
+যে কোনো category/category-এ যদি একাধিক attack শেখানো হয়, সেখানে **প্রতিটি attack-এর জন্য আলাদা chapter folder** তৈরি করতে হবে। Folder-এর নাম হবে attack-এর পরিচিত নাম অনুযায়ী; এক folder-এ একাধিক আলাদা attack গুঁজে দেওয়া যাবে না।
 
 উদাহরণ:
 
 ```text
-<domain>/
+<category>/
 ├── README.md
 └── attacks/
     ├── <attack-name-1>/
@@ -56,7 +56,7 @@
         └── README.md
 ```
 
-এটি শুধু Low-Level Security-এর নিয়ম নয়। Web Security, Network Security বা অন্য যে domain-এ attack-ভিত্তিক learning content থাকবে, সেখানেও একই নিয়ম প্রযোজ্য। তবে যে domain মূলত analysis workflow, defensive capability বা অন্য non-attack taxonomy দিয়ে organize হয়, সেখানে অপ্রাসঙ্গিকভাবে `attacks/` folder তৈরি করতে হবে না।
+এটি শুধু Low-Level Security-এর নিয়ম নয়। Web Security, Networking বা অন্য যে category-এ attack-ভিত্তিক learning content থাকবে, সেখানেও একই নিয়ম প্রযোজ্য। তবে যে category মূলত analysis workflow, defensive capability বা অন্য non-attack taxonomy দিয়ে organize হয়, সেখানে অপ্রাসঙ্গিকভাবে `attacks/` folder তৈরি করতে হবে না।
 
 #### প্রতিটি Attack Folder-এর Learning Sequence
 
@@ -73,7 +73,7 @@
 
 #### Attack Roadmap ও Prerequisite Management
 
-- একটি category/domain-এর attack-গুলো সম্ভব হলে **সহজ থেকে কঠিন** learning progression অনুযায়ী সাজাতে হবে।
+- একটি category/category-এর attack-গুলো সম্ভব হলে **সহজ থেকে কঠিন** learning progression অনুযায়ী সাজাতে হবে।
 - Difficulty নির্ধারণে প্রয়োজনীয় concept, technical dependency, lab complexity এবং exploitation context বিবেচনা করতে হবে।
 - Roadmap-এর order হবে learning guidance; এটি কঠোর prerequisite chain নয়। আগের সব attack শেষ না করেও learner প্রকৃত prerequisite পূরণ করে পরের attack শিখতে পারবে।
 - প্রতিটি attack chapter-এ স্পষ্টভাবে উল্লেখ করতে হবে:
@@ -84,7 +84,7 @@
 - Attack roadmap এমনভাবে সাজাতে হবে যেন prerequisite dependency দৃশ্যমান থাকে এবং learner বুঝতে পারে কোন জ্ঞান আগে দরকার, কোনটি chapter-এর মধ্যেই শেখানো হবে।
 - একই foundation একাধিক attack-এ প্রয়োজন হলে shared foundation হিসেবে রাখা যাবে; তবে chapter-এর নিজস্ব context বোঝার জন্য অপরিহার্য ব্যাখ্যা শুধু বাইরের link-এ ছেড়ে দেওয়া যাবে।
 
-যে domain attack-based নয়, সেটি নিজের বিষয়বস্তুর স্বাভাবিক taxonomy অনুযায়ী organize হবে। একটি domain-এর README হবে navigation map; chapter-এর README হবে chapter entry point; বিস্তারিত explanation থাকবে প্রয়োজন অনুযায়ী আলাদা document-এ। ছোট README-তে বড় topic গুঁজে দেওয়া যাবে না।
+যে category attack-based নয়, সেটি নিজের বিষয়বস্তুর স্বাভাবিক taxonomy অনুযায়ী organize হবে। একটি category-এর README হবে navigation map; chapter-এর README হবে chapter entry point; বিস্তারিত explanation থাকবে প্রয়োজন অনুযায়ী আলাদা document-এ। ছোট README-তে বড় topic গুঁজে দেওয়া যাবে না।
 
 ### 5. Safety & Reproducibility
 
