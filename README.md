@@ -71,60 +71,51 @@ Security-র অন্যান্য domain বুঝতে যে shared found
 
 ### 2. Low-Level Security & Exploitation
 
-Program কীভাবে memory ব্যবহার করে, implementation-level weakness কীভাবে তৈরি হয় এবং সেগুলো কীভাবে নিরাপদে পরীক্ষা করা যায়, তা শেখার domain। এই domain-এর learning order হবে attack-first: শুরুতেই একটি ছোট, intentionally vulnerable local program নিয়ে hands-on experiment; তারপর সেই experiment বুঝতে প্রয়োজনীয় C, memory, CPU, OS ও debugging internals শেখা।
+এই domain-এর মূল content organize হবে **Attack অনুযায়ী**। প্রতিটি attack-এর জন্য আলাদা folder থাকবে, folder-এর নাম হবে attack-এর পরিচিত নাম দিয়ে। Learner একটি attack folder খুলে প্রথমেই attack execute করার hands-on guide পাবে; এরপর real-world context ও impact, attack-এর internals, এবং defense শিখবে।
+
+Attack folder-এর ভেতরের standard learning sequence:
+
+1. **Attack Guide:** কীভাবে attack execute করতে হয়, কী tools/setup লাগে, step-by-step lab এবং expected result। শুরুতে কেবল attack শুরু করার জন্য প্রয়োজনীয় minimum prerequisite দেওয়া হবে।
+2. **Real-World Context & Impact:** বাস্তব software/system-এ এই attack কোথায় দেখা যায়, কী ধরনের পরিস্থিতিতে exploit হতে পারে এবং confidentiality, integrity, availability বা safety-র ওপর কী প্রভাব ফেলতে পারে। বাস্তব ঘটনার দাবি করলে নির্ভরযোগ্য source দিতে হবে।
+3. **How It Works:** attack কেন সফল হলো, কোন programming mistake বা design flaw কাজে লাগল, এবং memory/CPU/OS/compiler/runtime-এর কোন mechanism জড়িত।
+4. **Technical Background:** attack বোঝার জন্য প্রয়োজনীয় internals। প্রয়োজন হলে সংশ্লিষ্ট foundation topic-এর সঙ্গে cross-link থাকবে; attack folder-এর মধ্যেই attack-specific background-এর ব্যাখ্যা থাকবে।
+5. **Detection & Defense:** কীভাবে weakness শনাক্ত করতে হয়, কীভাবে fix/mitigate করতে হয় এবং fix কার্যকর হয়েছে কীভাবে verify করতে হয়।
+6. **Labs & Challenges:** guided lab থেকে শুরু করে independent challenge, debugging evidence এবং remediation exercise।
 
 **Roadmap**
 
-**Stage 0: Lab প্রস্তুতি ও ন্যূনতম prerequisite**
+**A. Attack Labs (প্রথমে হাতে-কলমে)**
 
-1. Isolated Linux VM/container, compiler, GDB ও প্রয়োজনীয় tooling setup
-2. Lab safety, scope, snapshot/restore এবং cleanup workflow
-3. Attack lab শুরু করার জন্য ন্যূনতম C syntax, compile/run ও command-line usage
+1. Stack Buffer Overflow
+2. Heap Buffer Overflow
+3. Out-of-Bounds Read/Write
+4. Integer Overflow/Underflow
+5. Use-After-Free
+6. Double-Free
+7. Format-String Vulnerability
 
-**Stage 1: প্রথম Attack — Memory Corruption**
+প্রতিটি attack folder-এ attack guide ও lab থাকবে। Lab হবে purpose-built vulnerable program বা isolated environment-এ; বাস্তব third-party target-এ নয়।
 
-4. Purpose-built vulnerable C program-এ একটি controlled stack buffer overflow ঘটানো
-5. Input পরিবর্তন করে program crash/abnormal behavior observe করা; expected বনাম actual behavior নথিবদ্ধ করা
-6. GDB দিয়ে crash point, stack state ও register state পর্যবেক্ষণ করা
+**B. Shared Foundations (প্রয়োজন অনুযায়ী গভীরে শেখা)**
 
-**Stage 2: Attack-এর পেছনের Background**
+1. C programming for systems: pointers, arrays, structs, strings, function calls
+2. Data representation, endianness, alignment এবং integer behavior
+3. Process memory layout: text, data, BSS, heap ও stack
+4. Stack frame, calling conventions, CPU registers এবং assembly fundamentals
+5. Linux process internals, system calls এবং executable formats
+6. GDB, disassembly, core dump ও debugging workflow
+7. Memory allocator ও heap behavior
+8. Compiler behavior এবং memory-safety protections
 
-7. Process memory layout: text, data, BSS, heap ও stack
-8. Stack frame, function call/return এবং local variable-এর অবস্থান
-9. C pointers, arrays, strings, structs ও unsafe memory operations
-10. Data representation, endianness, alignment এবং integer behavior
-11. CPU registers, calling conventions ও প্রয়োজনীয় assembly fundamentals
-12. Linux process internals, system calls এবং executable formats
+**C. Exploitation Mechanics & Mitigations**
 
-**Stage 3: Exploitation Mechanics**
+1. Crash analysis, root-cause analysis এবং exploitability assessment
+2. Attack primitive, constraints ও impact বোঝা
+3. ASLR, NX/DEP, stack canaries, PIE, RELRO ও control-flow protections
+4. Secure C coding, bounds checking, safer APIs ও compiler hardening
+5. Vulnerability remediation, regression testing এবং mitigation verification
 
-13. Buffer overflow-এর root cause ও memory corruption-এর বিভিন্ন ধরন
-14. Controlled local lab-এ instruction/control-flow impact বোঝা
-15. Disassembly, GDB, core dump ও debugging workflow গভীরভাবে ব্যবহার
-16. Exploitability analysis: crash, primitive, constraints ও impact-এর পার্থক্য
-
-**Stage 4: আরও Memory-Safety Attack**
-
-17. Out-of-bounds read/write: lab-এ reproduce, observe ও analyze
-18. Integer overflow/underflow: vulnerable calculation ও resulting memory-safety impact
-19. Use-after-free ও double-free: controlled heap lab এবং allocator behavior পর্যবেক্ষণ
-20. Format-string vulnerability: purpose-built local example-এ input interpretation পরীক্ষা
-
-**Stage 5: Mitigation ও Defense**
-
-21. ASLR, NX/DEP, stack canaries, PIE, RELRO ও control-flow protections
-22. প্রতিটি mitigation কী রক্ষা করে, কী রক্ষা করে না এবং কীভাবে verify করতে হয়
-23. Secure C coding, bounds checking, safer APIs, compiler hardening ও testing
-24. Vulnerability patch করা, regression test লেখা এবং fix-এর কার্যকারিতা যাচাই
-
-**Stage 6: Integrated Labs & Challenges**
-
-25. একাধিক memory-safety weakness-সহ একটি purpose-built binary investigate করা
-26. Debugger evidence থেকে root cause report তৈরি করা
-27. Vulnerability fix করে mitigation ও regression test validate করা
-28. নতুন controlled scenario-তে attack, analysis ও defense নিজে সম্পন্ন করা
-
-প্রতিটি stage-এর বিস্তারিত topic-এ প্রথমে attack করার জন্য প্রয়োজনীয় ন্যূনতম নির্দেশনা থাকবে; এরপর observation-কে কেন্দ্র করে internals ও theory ব্যাখ্যা করা হবে। Lab-গুলোতে কোনো real third-party target বা ক্ষতিকর payload ব্যবহার করা হবে না।
+Foundations-এর বিষয়গুলো attack-এর আগে পুরোপুরি শেষ করতে হবে না। কোনো attack শুরু করার জন্য যেটুকু prerequisite অপরিহার্য, সেটুকু আগে শেখানো হবে; attack execute ও observe করার পর প্রয়োজনীয় internals গভীরভাবে ব্যাখ্যা করা হবে। একই foundation একাধিক attack-এ লাগলে সেটি shared foundation হিসেবে রাখা হবে, যাতে অকারণে একই বিষয় বারবার লেখা না হয়।
 
 ### 3. Operating System Security
 
@@ -415,11 +406,21 @@ Content authoring ও review-এর জন্য agent-দের নির্দ
 │   └── networking/
 ├── low-level-security/
 │   ├── README.md
-│   ├── memory-internals/
-│   ├── assembly/
-│   ├── debugging/
-│   ├── memory-corruption/
-│   └── labs/
+│   ├── attacks/
+│   │   ├── stack-buffer-overflow/
+│   │   ├── heap-buffer-overflow/
+│   │   ├── out-of-bounds-read-write/
+│   │   ├── integer-overflow/
+│   │   ├── use-after-free/
+│   │   ├── double-free/
+│   │   └── format-string/
+│   └── foundations/
+│       ├── c-programming/
+│       ├── memory-internals/
+│       ├── cpu-and-assembly/
+│       ├── linux-process-internals/
+│       ├── debugging/
+│       └── memory-allocator/
 ├── operating-system-security/
 ├── network-security/
 ├── web-api-security/
