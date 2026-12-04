@@ -121,3 +121,55 @@ Review-এ শুধু typo বা formatting ঠিক করাই যথে�
 ---
 
 **Important:** Content review মানে chapter-by-chapter সম্পূর্ণ পাঠ, চারটি নির্দিষ্ট dimension-এ মূল্যায়ন, প্রয়োজনীয় fix এবং fix-এর পর পুরো chapter পুনরায় পড়া।
+
+## ৭. বাংলা ভাষা ও Technical Term ব্যবহারের বাধ্যতামূলক নিয়ম
+
+এই repository-র পাঠক যেন ইংরেজি বাক্য বুঝতে গিয়ে মূল security concept থেকে মনোযোগ হারিয়ে না ফেলেন, তাই content হবে বাংলা-প্রধান। নিচের নিয়ম সব category, chapter, prerequisite, lab এবং documentation-এ প্রযোজ্য।
+
+### ৭.১ কোন অংশ বাংলায় লিখতে হবে
+
+- ব্যাখ্যা, সাধারণ heading, paragraph, instruction, bullet, table-এর বর্ণনা, example-এর narrative এবং diagram-এর label বাংলায় লিখুন।
+- কোনো বাক্য শুধু technical term-এর কারণে ইংরেজিতে লিখবেন না। Technical term ইংরেজিতে রেখেই বাক্যের বাকি অংশ স্বাভাবিক বাংলায় লিখুন।
+- Category বা chapter-এর নাম পরিচিত technical term হলে English নাম রাখা যায়; তবে তার আশপাশের ব্যাখ্যা বাংলায় হতে হবে।
+- বাংলা বাক্য হবে সহজ, স্বাভাবিক এবং কথ্য-ঘেঁষা প্রমিত বাংলা। অপ্রয়োজনীয় আক্ষরিক অনুবাদ বা দুর্বোধ্য সাধুভাষা ব্যবহার করবেন না।
+
+### ৭.২ কোন জিনিস অনুবাদ করা যাবে না
+
+নিচের বিষয়গুলো তাদের প্রচলিত English রূপেই রাখতে হবে:
+
+- Programming language, framework, library, tool এবং product-এর নাম।
+- Protocol, standard, vulnerability class, attack technique এবং security control-এর স্বীকৃত নাম।
+- Code, command, terminal output, API endpoint, HTTP method/header, configuration key/value, environment variable এবং identifier।
+- File path, directory name, filename, package name, flag, option এবং command-line argument।
+- Mermaid syntax, diagram node identifier এবং code fence-এর language identifier।
+
+কোনো technical term-এর বাংলা প্রতিশব্দ প্রচলিত বা পরিষ্কার না হলে জোর করে অনুবাদ করবেন না। English term রাখুন এবং প্রথমবার সংক্ষেপে বাংলায় বুঝিয়ে দিন।
+
+### ৭.৩ প্রথমবার Technical Term পরিচয় করানো
+
+- প্রথম ব্যবহারে term-টির অর্থ ও এই chapter-এ তার ভূমিকা সহজ বাংলায় ব্যাখ্যা করুন।
+- পরের অংশে একই term-এর spelling ও naming consistent রাখুন।
+- এক concept-এর জন্য একাধিক English/বাংলা নাম অকারণে পাল্টে ব্যবহার করবেন না।
+- Term-এর অর্থ প্রসঙ্গভেদে বদলালে সেই পার্থক্য স্পষ্ট করুন।
+
+### ৭.৪ উদাহরণ
+
+**এভাবে লিখুন:**
+
+`Buffer Overflow` ঘটে যখন কোনো program নির্ধারিত memory boundary-এর বাইরে data লেখে। এতে পাশের memory-র data নষ্ট হতে পারে, program crash করতে পারে, এমনকি কিছু পরিস্থিতিতে security vulnerability তৈরি হতে পারে।
+
+**এভাবে লিখবেন না:**
+
+A Buffer Overflow occurs when a program writes more data than a buffer can hold. This may corrupt adjacent memory and can lead to a crash or security vulnerability.
+
+### ৭.৫ Diagram ও Table
+
+- Diagram-এর ব্যাখ্যা, node label, edge label এবং table-এর সাধারণ বর্ণনা বাংলায় লিখুন।
+- Protocol field, API name, code identifier বা system component-এর official নাম প্রয়োজন হলে English-এ রাখুন।
+- Diagram-এর label বাংলায় লেখার কারণে যেন technical relationship বা execution sequence অস্পষ্ট না হয়।
+
+### ৭.৬ পরিবর্তনের সীমা
+
+ভাষা বাংলায় রূপান্তর করার সময় technical meaning, security claim, command, expected output, code বা configuration behavior পরিবর্তন করা যাবে না। অনুবাদে ambiguity তৈরি হলে English term রেখে বাংলায় ব্যাখ্যা দিন। কোনো বাক্যের technical intent নিশ্চিত না হলে অনুমান করে rewrite না করে owner-এর clarification চাইুন।
+
+**চূড়ান্ত নিয়ম:** Technical term ইংরেজিতে থাকতে পারে; কিন্তু সেই term-কে ঘিরে থাকা শেখানোর ভাষা বাংলায় হবে।
