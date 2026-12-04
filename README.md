@@ -55,22 +55,13 @@ Security-র অন্যান্য domain বুঝতে যে shared found
 
 ### 2. Low-Level Security & Exploitation
 
-এই domain-এর মূল content organize হবে **Attack অনুযায়ী**। প্রতিটি attack-এর জন্য আলাদা folder থাকবে, folder-এর নাম হবে attack-এর পরিচিত নাম দিয়ে। Learner একটি attack folder খুলে প্রথমেই attack execute করার hands-on guide পাবে; এরপর real-world context ও impact, attack-এর internals, এবং defense শিখবে।
-
-Attack folder-এর ভেতরের standard learning sequence:
-
-1. **Attack Guide:** কীভাবে attack execute করতে হয়, কী tools/setup লাগে, step-by-step lab এবং expected result। শুরুতে কেবল attack শুরু করার জন্য প্রয়োজনীয় minimum prerequisite দেওয়া হবে।
-2. **Real-World Context & Impact:** বাস্তব software/system-এ এই attack কোথায় দেখা যায়, কী ধরনের পরিস্থিতিতে exploit হতে পারে এবং confidentiality, integrity, availability বা safety-র ওপর কী প্রভাব ফেলতে পারে। বাস্তব ঘটনার দাবি করলে নির্ভরযোগ্য source দিতে হবে।
-3. **How It Works:** attack কেন সফল হলো, কোন programming mistake বা design flaw কাজে লাগল, এবং memory/CPU/OS/compiler/runtime-এর কোন mechanism জড়িত।
-4. **Technical Background:** attack বোঝার জন্য প্রয়োজনীয় internals। প্রয়োজন হলে সংশ্লিষ্ট foundation topic-এর সঙ্গে cross-link থাকবে; attack folder-এর মধ্যেই attack-specific background-এর ব্যাখ্যা থাকবে।
-5. **Detection & Defense:** কীভাবে weakness শনাক্ত করতে হয়, কীভাবে fix/mitigate করতে হয় এবং fix কার্যকর হয়েছে কীভাবে verify করতে হয়।
-6. **Labs & Challenges:** guided lab থেকে শুরু করে independent challenge, debugging evidence এবং remediation exercise।
+এই domain-এ প্রতিটি attack-এর জন্য আলাদা folder থাকবে এবং folder-এর নাম হবে attack-এর পরিচিত নাম অনুযায়ী। প্রতিটি attack folder-এর learning sequence, lab expectation, defense এবং prerequisite management repository-wide [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md) অনুসরণ করবে।
 
 **Roadmap**
 
 **A. Attack Roadmap (সহজ থেকে কঠিন)**
 
-Attack-গুলো এমনভাবে সাজানো হবে, যেন learner ধাপে ধাপে আগের topic-এর ধারণা কাজে লাগিয়ে পরের topic-এ যেতে পারে। এই order একটি **learning progression**, সব পরিস্থিতিতে প্রযোজ্য absolute difficulty ranking নয়। কোনো attack-এর variant, exploitation goal এবং mitigation অনুযায়ী কঠিনতা বদলাতে পারে।
+নিচের roadmap একটি progressive learning path। Attack-এর variant, exploitation goal, technical dependency ও mitigation অনুযায়ী বাস্তব difficulty বদলাতে পারে। এটি rigid prerequisite chain নয়; প্রতিটি attack-এর প্রকৃত prerequisite সংশ্লিষ্ট chapter-এ আলাদা করে উল্লেখ করতে হবে।
 
 **Level 1: Beginner**
 
@@ -88,15 +79,7 @@ Attack-গুলো এমনভাবে সাজানো হবে, যে�
 6. **Double-Free** — Heap memory lifecycle ও allocator state-এর ভুল ব্যবস্থাপনার প্রভাব বোঝা।
 7. **Use-After-Free** — Object lifetime, dangling pointer এবং freed memory পুনর্ব্যবহারের জটিলতা বিশ্লেষণ।
 
-**Prerequisite management:** এই sequence-কে কঠোর prerequisite chain হিসেবে ধরা হবে না। প্রতিটি attack folder-এ আলাদা করে থাকবে:
-- **Must know before the lab:** attack শুরু ও safely execute করার জন্য অপরিহার্য minimum prerequisite।
-- **Learn in this chapter:** attack observe করার পর যে নতুন ধারণা ও internals শেখানো হবে।
-- **Shared foundation links:** একাধিক attack-এ কাজে লাগে এমন foundation-এর link।
-- **Next-step connection:** এই attack-এর কোন ধারণা পরের attack বুঝতে সাহায্য করবে।
-
-কোনো পরের attack-এর জন্য আগের সব attack শেষ করা বাধ্যতামূলক হবে না। বরং prerequisite dependency স্পষ্টভাবে দেখানো হবে, যাতে learner প্রয়োজন অনুযায়ী নির্দিষ্ট attack chapter-এ যেতে পারে।
-
-প্রতিটি attack folder-এ attack guide ও lab থাকবে। Lab হবে purpose-built vulnerable program বা isolated environment-এ; বাস্তব third-party target-এ নয়।
+প্রতিটি attack-এর prerequisite dependency, minimum knowledge, shared foundation এবং next-step connection সংশ্লিষ্ট chapter-এ [Chapter Organization Guide](docs/CHAPTER_ORGANIZATION.md) অনুযায়ী উল্লেখ করতে হবে।
 
 **B. Shared Foundations (প্রয়োজন অনুযায়ী গভীরে শেখা)**
 
