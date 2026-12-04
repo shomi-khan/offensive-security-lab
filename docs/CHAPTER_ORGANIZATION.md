@@ -38,7 +38,39 @@
 - কোনো learner নির্দিষ্ট chapter শিখতে চাইলে তার প্রকৃত prerequisite পূরণ করেই সেখানে যেতে পারবে।
 - Shared concepts-এর জন্য category-এর উপযুক্ত `foundations/` বা common learning section রাখা হবে; একই লেখা বারবার duplicate করা হবে না।
 
-### 4. Attack-based Category ও Folder Organization
+### 4. Chapter-level Prerequisites Folder ও Inline References
+
+প্রতিটি chapter folder-এর ভেতরে একটি `prerequisites/` folder থাকতে হবে। Chapter শেখার আগে বা chapter-এর নির্দিষ্ট অংশ বোঝার জন্য প্রয়োজনীয় prerequisite-গুলো সেখানে **আলাদা আলাদা Markdown file**-এ রাখতে হবে। একাধিক prerequisite এক ফাইলে গুঁজে দেওয়া যাবে না।
+
+প্রস্তাবিত structure:
+
+```text
+<category>/
+└── <chapter-name>/
+    ├── README.md
+    ├── prerequisites/
+    │   ├── <prerequisite-1>.md
+    │   ├── <prerequisite-2>.md
+    │   └── <prerequisite-3>.md
+    └── labs/
+        └── ...
+```
+
+নিয়ম:
+
+- প্রতিটি prerequisite-এর জন্য তার বিষয় অনুযায়ী নামের একটি স্বতন্ত্র file তৈরি করতে হবে।
+- Prerequisite file-এ ধারণাটি বোঝার জন্য প্রয়োজনীয় explanation, terminology, ছোট example বা diagram দিতে হবে। শুধু external link-এর তালিকা prerequisite file হিসেবে যথেষ্ট নয়।
+- Chapter-এর শুরুতে prerequisite-গুলোর একটি সংক্ষিপ্ত তালিকা থাকবে। কোনটি **Must know before starting**, কোনটি **Needed for a specific section**, আর কোনটি **Optional background**, তা স্পষ্ট করতে হবে।
+- Chapter-এর মূল content-এ যে জায়গায় prerequisite ধারণাটি প্রথম প্রয়োজন হবে, ঠিক সেখানেই সংশ্লিষ্ট file-এর relative link দিতে হবে। কেবল শুরুতে একবার link দিয়ে দায় শেষ করা যাবে না।
+- একই prerequisite একাধিক section-এ প্রয়োজন হলে প্রথম প্রাসঙ্গিক স্থানে link দিতে হবে; পরের স্থানে প্রয়োজন অনুযায়ী আবার reference দেওয়া যায়।
+- Prerequisite file-এ এমন তথ্য রাখা যাবে না যা chapter-এর মূল learning objective-এর অংশ। Chapter-এ শেখানোর বিষয়কে prerequisite বলে আগেই পুরোটা শিখিয়ে দেওয়া যাবে না।
+- Prerequisite folder-এর file-গুলো chapter-এর জন্য প্রয়োজনীয় জ্ঞানকে ছোট, নির্দিষ্ট এবং সহজে খুঁজে পাওয়ার মতো unit-এ ভাগ করবে। অপ্রাসঙ্গিক বা অতিরিক্ত prerequisite যোগ করা যাবে না।
+- কোনো prerequisite অন্য chapter বা shared foundation-এ বিস্তারিতভাবে শেখানো থাকলে সেই উৎসের link-ও দেওয়া যাবে। তবে এই chapter-এর `prerequisites/` folder-এ সংশ্লিষ্ট prerequisite file থাকতে হবে, যাতে learner এই chapter থেকে প্রয়োজনীয় ভিত্তি খুঁজে পায়। File-টি সংক্ষিপ্ত contextual explanation ও canonical learning resource-এর link দিতে পারে।
+- Lab শুরু করার জন্য জরুরি prerequisite-গুলো lab-এর আগেই চিহ্নিত করতে হবে। কোনো prerequisite lab safety বা meaningful execution-এর জন্য অপরিহার্য হলে সেটি আগে পড়তে হবে।
+
+**Inline reference-এর উদ্দেশ্য:** learner যখন Chapter-এর কোনো paragraph বা step-এ নতুন কোনো ধারণার মুখোমুখি হবে, তখন সেখান থেকেই prerequisite-এর ব্যাখ্যায় যেতে পারবে; আবার সহজে মূল জায়গায় ফিরে আসতে পারবে। তাই reference-গুলো context-sensitive হতে হবে, অকারণে প্রতিটি বাক্যে link দেওয়া নয়।
+
+### 5. Attack-based Category ও Folder Organization
 
 যে কোনো category-এ যদি একাধিক attack শেখানো হয়, সেখানে **প্রতিটি attack-এর জন্য আলাদা chapter folder** তৈরি করতে হবে। Folder-এর নাম হবে attack-এর পরিচিত নাম অনুযায়ী; এক folder-এ একাধিক আলাদা attack গুঁজে দেওয়া যাবে না।
 
@@ -86,6 +118,6 @@
 
 যে category attack-based নয়, সেটি নিজের বিষয়বস্তুর স্বাভাবিক taxonomy অনুযায়ী organize হবে। একটি category-এর README হবে navigation map; chapter-এর README হবে chapter entry point; বিস্তারিত explanation থাকবে প্রয়োজন অনুযায়ী আলাদা document-এ। ছোট README-তে বড় topic গুঁজে দেওয়া যাবে না।
 
-### 5. Safety & Reproducibility
+### 6. Safety & Reproducibility
 
 সব offensive exercise কেবল নিজের system, purpose-built vulnerable target, isolated VM/container/network অথবা স্পষ্ট অনুমতিপ্রাপ্ত environment-এ চালানো হবে। প্রতিটি lab-এ scope, prerequisites, setup, expected observations, cleanup এবং defensive learning outcome থাকতে হবে।
